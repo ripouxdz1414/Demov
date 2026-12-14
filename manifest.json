@@ -1,0 +1,17 @@
+{
+  "name": "Demov - الترحيل ونقل الأثاث",
+  "short_name": "Demov",
+  "description": "منصة الترحيل ونقل الأثاث والتفاوض المباشر عبر الولايات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#ea580c",
+  "icons": [
+    { "src": "demov_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "demov_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
