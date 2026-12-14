@@ -1,0 +1,84 @@
+name: Build Demov APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare web assets in www
+        run: |
+          mkdir -p www
+          cp index.html www/
+          [ -f manifest.json ] && cp manifest.json www/ || true
+          [ -f sw.js ] && cp sw.js www/ || true
+          [ -f demov_icon_512.png ] && cp demov_icon_512.png www/ || true
+          [ -f privacy.html ] && cp privacy.html www/ || true
+
+      - name: Initialize and sync Capacitor 6 Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init Demov dz.demov.app --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Set app name and permissions in AndroidManifest
+        run: |
+          node -e '
+            const fs = require("fs");
+            const stringsPath = "android/app/src/main/res/values/strings.xml";
+            if (fs.existsSync(stringsPath)) {
+              let s = fs.readFileSync(stringsPath, "utf8");
+              s = s.replace(/<string name="app_name">.*?<\/string>/, "<string name=\"app_name\">Demov</string>");
+              s = s.replace(/<string name="title_activity_main">.*?<\/string>/, "<string name=\"title_activity_main\">Demov</string>");
+              fs.writeFileSync(stringsPath, s, "utf8");
+            }
+            const manifestPath = "android/app/src/main/AndroidManifest.xml";
+            if (fs.existsSync(manifestPath)) {
+              let m = fs.readFileSync(manifestPath, "utf8");
+              const perms = [
+                "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />",
+                "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />",
+                "<uses-permission android:name=\"android.permission.INTERNET\" />",
+                "<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />",
+                "<uses-permission android:name=\"android.permission.VIBRATE\" />"
+              ].join("\n    ");
+              if (!m.includes("ACCESS_FINE_LOCATION")) {
+                m = m.replace("<application", perms + "\n\n    <application");
+              }
+              fs.writeFileSync(manifestPath, m, "utf8");
+            }
+          '
+
+      - name: Build Debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload Demov APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Demov-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
