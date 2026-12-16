@@ -1,12 +1,47 @@
-app:
-  name: Demov
-  platform: capacitor-android
+name: Build Android APK
 
-profile:
-  avatar:
-    source: assets/profile_avatar.png
-    fallback: https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png
-    shape: circle
-    fit: cover
-    allow_user_upload: true
-    max_size_mb: 5
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Apply Profile Icon to Web & Android
+        run: |
+          ICON_SRC="demov_icon_512.png"
+          if [ -f "$ICON_SRC" ]; then
+            mkdir -p www/assets
+            cp "$ICON_SRC" "www/assets/profile_avatar.png"
+            cp "$ICON_SRC" "www/demov_icon_512.png"
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp "$ICON_SRC" "$dir/ic_launcher.png"
+                cp "$ICON_SRC" "$dir/ic_launcher_round.png"
+                cp "$ICON_SRC" "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
+      - name: Install dependencies and sync Capacitor
+        run: |
+          npm install
+          npx cap sync android
