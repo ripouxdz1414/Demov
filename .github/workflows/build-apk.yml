@@ -45,3 +45,4 @@ jobs:
         run: |
           npm install
           npx cap sync android
+          
