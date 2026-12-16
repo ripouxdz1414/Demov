@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Demov" />
   <meta name="description" content="Demov - منصة الترحيل ونقل الأثاث والتفاوض المباشر عبر الولايات." />
   <title>Demov | الترحيل ونقل الأثاث</title>
-  <link id="faviconLink" rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png" />
-  <link id="appleIconLink" rel="apple-touch-icon" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -73,8 +73,8 @@
     }
 
     .splash-mark {
-      width: 108px;
-      height: 108px;
+      width: 112px;
+      height: 112px;
       border-radius: 28px;
       background: #0b1220;
       color: #ffffff;
@@ -289,8 +289,8 @@
     }
 
     .logo-box {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 13px;
       background: #0b1220;
       color: #fff;
@@ -831,10 +831,10 @@
       max-width: 430px;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
-      border: 1.5px solid #f97316;
+      border: 2px solid #f97316;
       border-radius: 18px;
-      padding: 10px 12px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.42);
+      padding: 11px 13px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.5);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -846,29 +846,29 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
       visibility: visible;
-      animation: notifRingPulse 0.6s ease;
+      animation: notifRingPulse 0.65s ease;
     }
 
     @keyframes notifRingPulse {
-      0% { transform: translateX(-50%) scale(0.95); }
-      45% { transform: translateX(-50%) scale(1.02); }
+      0% { transform: translateX(-50%) scale(0.94); }
+      45% { transform: translateX(-50%) scale(1.03); }
       100% { transform: translateX(-50%) scale(1); }
     }
 
     .notif-app-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      animation: notifBellBounce 1.1s ease-in-out infinite;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      animation: notifBellBounce 1s ease-in-out infinite;
     }
 
     @keyframes notifBellBounce {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-8deg); }
-      75% { transform: rotate(8deg); }
+      25% { transform: rotate(-9deg); }
+      75% { transform: rotate(9deg); }
     }
 
     .notif-content {
@@ -881,7 +881,7 @@
       display: inline-block;
       font-size: 10px;
       font-weight: 900;
-      padding: 1px 7px;
+      padding: 1px 8px;
       border-radius: 999px;
       background: #ea580c;
       color: #fff;
@@ -1030,7 +1030,7 @@
 <body>
   <div id="splashOverlay">
     <div class="splash-mark">
-      <img id="splashAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png" alt="Demov" />
+      <img id="splashAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216_1" alt="Demov" />
     </div>
     <h1 class="splash-title">Demov</h1>
     <p class="splash-sub">الترحيل ونقل الأثاث • بين الولايات</p>
@@ -1053,7 +1053,7 @@
   </div>
 
   <div id="animatedNotifBanner" class="animated-notif-banner" role="alert">
-    <img id="notifAppIcon" class="notif-app-icon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png" alt="Demov" />
+    <img id="notifAppIcon" class="notif-app-icon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216_1" alt="Demov" />
     <div class="notif-content">
       <span id="notifRoleTag" class="notif-role-tag">إشعار</span>
       <div id="notifTitleText" class="notif-title-text"></div>
@@ -1078,7 +1078,7 @@
   <aside class="drawer-panel" id="drawerPanel">
     <div class="drawer-brand">
       <div class="logo-box">
-        <img id="drawerAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png" alt="Demov" />
+        <img id="drawerAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216_1" alt="Demov" />
       </div>
       <div>
         <div style="font-size:16px;font-weight:900;">Demov</div>
@@ -1298,17 +1298,19 @@
               <div id="driverRegHint" style="display:none;font-size:11px;font-weight:800;color:#0369a1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px;margin-bottom:8px;">
                 حساب العامل: الاسم واللقب + رقم الهاتف + الولاية + بطاقة التعريف + صورة سيلفي فقط، دون أي شحن أو رصيد.
               </div>
-              <div class="doc-upload-box">
-                <div id="driverRegIdTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)</div>
-                <input type="file" id="driverIdCardInput" accept="image/*" style="margin-bottom:4px;" />
-                <div id="driverIdCardStatus" style="color:var(--muted);">لم يتم تحميل بطاقة التعريف بعد</div>
-                <img id="driverIdCardPreview" class="doc-preview-img zoomable-img" data-zoom-label="بطاقة التعريف الوطنية" alt="بطاقة تعريف السائق" style="display:none;" />
-              </div>
-              <div class="doc-upload-box">
-                <div id="driverRegSelfieTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة سيلفي لوجهك (تظهر للإدارة فقط)</div>
-                <input type="file" id="driverSelfieInput" accept="image/*" capture="user" style="margin-bottom:4px;" />
-                <div id="driverSelfieStatus" style="color:var(--muted);">لم يتم تحميل صورة السيلفي بعد</div>
-                <img id="driverSelfiePreview" class="doc-preview-img zoomable-img" data-zoom-label="صورة سيلفي" alt="صورة سيلفي" style="display:none;" />
+              <div id="regDocsSection">
+                <div class="doc-upload-box">
+                  <div id="driverRegIdTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)</div>
+                  <input type="file" id="driverIdCardInput" accept="image/*" style="margin-bottom:4px;" />
+                  <div id="driverIdCardStatus" style="color:var(--muted);">لم يتم تحميل بطاقة التعريف بعد</div>
+                  <img id="driverIdCardPreview" class="doc-preview-img zoomable-img" data-zoom-label="بطاقة التعريف الوطنية" alt="بطاقة تعريف السائق" style="display:none;" />
+                </div>
+                <div class="doc-upload-box">
+                  <div id="driverRegSelfieTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة سيلفي لوجهك (تظهر للإدارة فقط)</div>
+                  <input type="file" id="driverSelfieInput" accept="image/*" capture="user" style="margin-bottom:4px;" />
+                  <div id="driverSelfieStatus" style="color:var(--muted);">لم يتم تحميل صورة السيلفي بعد</div>
+                  <img id="driverSelfiePreview" class="doc-preview-img zoomable-img" data-zoom-label="صورة سيلفي" alt="صورة سيلفي" style="display:none;" />
+                </div>
               </div>
               <button type="button" class="btn btn-primary" id="btnDriverRegisterSubmit">إنشاء حساب جديد</button>
             </div>
@@ -1346,21 +1348,23 @@
                 <button type="submit" class="btn btn-blue" style="padding:8px 14px;">إرسال</button>
               </form>
             </div>
-            <div class="doc-upload-box">
-              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)</div>
-              <input type="file" id="driverProfileIdInput" accept="image/*" style="margin-bottom:4px;" />
-              <div id="driverProfileIdStatus" style="color:var(--muted);">حالة البطاقة: غير محمّلة</div>
-              <img id="driverProfileIdPreview" class="doc-preview-img zoomable-img" data-zoom-label="بطاقة التعريف الوطنية" alt="بطاقة التعريف الوطنية" style="display:none;" />
-            </div>
-            <div class="doc-upload-box">
-              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة السيلفي (تظهر للإدارة فقط)</div>
-              <input type="file" id="driverProfileSelfieInput" accept="image/*" capture="user" style="margin-bottom:4px;" />
-              <div id="driverProfileSelfieStatus" style="color:var(--muted);">حالة السيلفي: غير محمّلة</div>
-              <img id="driverProfileSelfiePreview" class="doc-preview-img zoomable-img" data-zoom-label="صورة سيلفي" alt="صورة سيلفي" style="display:none;" />
+            <div id="driverProfileDocsSection" style="display:none;">
+              <div class="doc-upload-box">
+                <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)</div>
+                <input type="file" id="driverProfileIdInput" accept="image/*" style="margin-bottom:4px;" />
+                <div id="driverProfileIdStatus" style="color:var(--muted);">حالة البطاقة: غير محمّلة</div>
+                <img id="driverProfileIdPreview" class="doc-preview-img zoomable-img" data-zoom-label="بطاقة التعريف الوطنية" alt="بطاقة التعريف الوطنية" style="display:none;" />
+              </div>
+              <div class="doc-upload-box">
+                <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة السيلفي (تظهر للإدارة فقط)</div>
+                <input type="file" id="driverProfileSelfieInput" accept="image/*" capture="user" style="margin-bottom:4px;" />
+                <div id="driverProfileSelfieStatus" style="color:var(--muted);">حالة السيلفي: غير محمّلة</div>
+                <img id="driverProfileSelfiePreview" class="doc-preview-img zoomable-img" data-zoom-label="صورة سيلفي" alt="صورة سيلفي" style="display:none;" />
+              </div>
             </div>
           </div>
 
-          <div class="toggle-row">
+          <div class="toggle-row" id="driverOnlineToggleRow">
             <span>حالة التوفر لاستقبال الطلبات</span>
             <button type="button" class="btn btn-green" style="padding:6px 12px;" id="btnStaffOnline">متصل</button>
           </div>
@@ -1422,10 +1426,10 @@
 
           <div class="trip-chat-box" id="driverTripChatBox">
             <div style="font-weight:900;font-size:12px;margin-bottom:4px;color:#166534;" id="driverAcceptedClientPhone"></div>
-            <div style="font-weight:900;font-size:12px;margin-bottom:6px;color:var(--primary-dark);">💬 محادثة مباشرة مع الزبون للتفاهم</div>
+            <div style="font-weight:900;font-size:12px;margin-bottom:6px;color:var(--primary-dark);">💬 محادثة مباشرة مع طالب الخدمة (الزبون)</div>
             <div class="chat-stream" id="driverTripChatStream"></div>
             <form id="driverTripChatForm" style="display:flex;gap:6px;">
-              <input type="text" id="driverTripChatInput" placeholder="اكتب رسالتك للزبون..." style="margin:0;flex:1;" required />
+              <input type="text" id="driverTripChatInput" placeholder="اكتب رسالتك لطالب الخدمة..." style="margin:0;flex:1;" required />
               <button type="submit" class="btn btn-blue" style="padding:8px 14px;">إرسال</button>
             </form>
           </div>
@@ -1492,10 +1496,11 @@
 
   <script>
     (function () {
-      const APP_ICON_URL = "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png";
+      const BASE_APP_ICON_URL = "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png";
+      const APP_ICON_URL = BASE_APP_ICON_URL + "?v=20261216_1";
       const WORKER_URL = "https://demovdz.rabahhe337.workers.dev";
       let BARIDIMOB_ACCOUNT = "002075403088";
-      const STORAGE_KEY = "demov_app_state_v13";
+      const STORAGE_KEY = "demov_app_state_v14";
 
       const WELCOME_BONUS = 150;
       const WORKER_UNIT_PRICE = 1500;
@@ -1578,6 +1583,7 @@
           idCardName: (partial && partial.idCardName) || "",
           selfieData: (partial && partial.selfieData) || "",
           selfieName: (partial && partial.selfieName) || "",
+          docsSubmitted: Boolean(partial && partial.docsSubmitted) || Boolean(partial && (partial.idCardData || partial.selfieData || partial.idCardName || partial.selfieName)),
           docsStatus: (partial && partial.docsStatus) || "pending",
           modifiedAt: typeof (partial && partial.modifiedAt) === "number" ? partial.modifiedAt : 0,
           wasApproved: Boolean(partial && (partial.wasApproved || partial.approvedByAdmin)),
@@ -1858,15 +1864,15 @@
         showToast._t = setTimeout(() => { el.style.display = "none"; }, 3200);
       }
 
-      let activeNotifTargetPage = "";
-      function showAnimatedNotification(roleTag, title, body, targetPage) {
+      let activeNotifAction = null;
+      function showAnimatedNotification(roleTag, title, body, action) {
         const banner = $("animatedNotifBanner");
         if (!banner) return;
         ensureAppIconIntegrity();
         $("notifRoleTag").textContent = roleTag || "إشعار Demov";
         $("notifTitleText").textContent = title;
         $("notifBodyText").textContent = body;
-        activeNotifTargetPage = targetPage || "";
+        activeNotifAction = action || null;
 
         banner.classList.remove("show");
         void banner.offsetWidth;
@@ -1875,7 +1881,31 @@
         clearTimeout(showAnimatedNotification._t);
         showAnimatedNotification._t = setTimeout(() => {
           banner.classList.remove("show");
-        }, 6200);
+        }, 7000);
+      }
+
+      function executeNotificationAction(action) {
+        if (!action) return;
+        const page = typeof action === "string" ? action : action.page;
+        const openChat = typeof action === "object" && Boolean(action.openChat);
+        if (page) openPage(page);
+        if (openChat) {
+          if (page === "staff") {
+            $("driverTripChatBox").classList.add("open");
+            renderTripPrivateMessages();
+            setTimeout(() => {
+              const inp = $("driverTripChatInput");
+              if (inp) inp.focus();
+            }, 120);
+          } else if (page === "ride") {
+            $("tripPrivateChatBox").classList.add("open");
+            renderTripPrivateMessages();
+            setTimeout(() => {
+              const inp = $("tripPrivateChatInput");
+              if (inp) inp.focus();
+            }, 120);
+          }
+        }
       }
 
       function updateNotificationButtonUI() {
@@ -1927,20 +1957,23 @@
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("sw.js").then((r) => { swReg = r; }).catch(() => {});
         navigator.serviceWorker.addEventListener("message", (e) => {
-          if (e.data && e.data.page) { try { openPage(e.data.page); } catch (_) {} }
+          if (e.data && e.data.page) {
+            try { executeNotificationAction({ page: e.data.page, openChat: Boolean(e.data.openChat) }); } catch (_) {}
+          }
         });
       }
 
-      function sendSystemNotification(eventKey, title, body, targetPage, roleLabel) {
+      function sendSystemNotification(eventKey, title, body, targetAction, roleLabel) {
         if (eventKey && notifiedEventIds.has(eventKey)) return;
         if (eventKey) notifiedEventIds.add(eventKey);
 
         playRingTone();
-        const tag = roleLabel || (targetPage === "admin" ? "إشعار للإدارة 🛡️" : targetPage === "staff" ? "إشعار للسائق 🚛" : "إشعار للزبون 🧭");
-        showAnimatedNotification(tag, title, body, targetPage);
+        const act = typeof targetAction === "string" ? { page: targetAction, openChat: false } : (targetAction || { page: "", openChat: false });
+        const tag = roleLabel || (act.page === "admin" ? "إشعار للإدارة 🛡️" : act.page === "staff" ? "إشعار للسائق 🚛" : "إشعار للزبون 🧭");
+        showAnimatedNotification(tag, title, body, act);
 
         try {
-          if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
+          if (navigator.vibrate) navigator.vibrate([300, 110, 300, 110, 300]);
         } catch (_) {}
 
         if ("Notification" in window && Notification.permission === "granted" && swReg && swReg.showNotification) {
@@ -1951,8 +1984,8 @@
               badge: APP_ICON_URL,
               tag: eventKey || ("demov_" + Date.now()),
               renotify: true,
-              vibrate: [220, 100, 220],
-              data: { page: targetPage || "" }
+              vibrate: [300, 110, 300, 110, 300],
+              data: { page: act.page || "", openChat: Boolean(act.openChat) }
             });
             return;
           } catch (_) {}
@@ -1969,7 +2002,7 @@
             notif.onclick = function () {
               try {
                 window.focus();
-                if (targetPage) openPage(targetPage);
+                executeNotificationAction(act);
                 notif.close();
               } catch (_) {}
             };
@@ -2018,19 +2051,27 @@
       function playRingTone() {
         if (!state.soundEnabled) return;
         try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const notes = [660, 880, 660, 990];
-          notes.forEach((freq, idx) => {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          const pattern = [
+            { f: 784, t: 0.00, d: 0.14 },
+            { f: 1046.5, t: 0.16, d: 0.14 },
+            { f: 784, t: 0.34, d: 0.14 },
+            { f: 1174.66, t: 0.50, d: 0.22 }
+          ];
+          pattern.forEach((n) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = "sine";
-            const start = ctx.currentTime + idx * 0.14;
-            osc.frequency.setValueAtTime(freq, start);
-            gain.gain.setValueAtTime(0.12, start);
+            osc.type = "triangle";
+            const start = ctx.currentTime + n.t;
+            osc.frequency.setValueAtTime(n.f, start);
+            gain.gain.setValueAtTime(0.32, start);
+            gain.gain.exponentialRampToValueAtTime(0.01, start + n.d);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(start);
-            osc.stop(start + 0.11);
+            osc.stop(start + n.d + 0.02);
           });
         } catch (_) {}
       }
@@ -2275,6 +2316,7 @@
           if (foundCur) {
             if (state.currentDriverSelf) {
               PRIV_D.forEach((k) => { if (!foundCur[k] && state.currentDriverSelf[k]) foundCur[k] = state.currentDriverSelf[k]; });
+              if (state.currentDriverSelf.docsSubmitted) foundCur.docsSubmitted = true;
             }
             state.currentDriverSelf = makeDefaultDriverAccount(foundCur);
           }
@@ -2282,8 +2324,19 @@
         syncCurrentDriverToLegacyFields();
       }
 
-      function evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen) {
+      function evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen, prevApprovedByAdmin) {
         const t = state.activeTrip;
+        const curDrv = getCurrentDriver();
+
+        if (state.driverLoggedIn && normalizePhone(curDrv.phone) && curDrv.approvedByAdmin && !prevApprovedByAdmin) {
+          sendSystemNotification(
+            `drv_approved_${curDrv.phone}_${curDrv.modifiedAt}`,
+            "✅ تم قبول حسابك من الإدارة!",
+            `أهلاً ${curDrv.name || curDrv.phone} — تم تفعيل حسابك لاستقبال الرحلات على Demov`,
+            { page: "staff", openChat: false },
+            isWorkerRole(curDrv) ? "إشعار للعامل 🧑‍🔧" : "إشعار للسائق 🚛"
+          );
+        }
 
         if (state.adminMessages.length > prevAdminMsgsLen) {
           const lastAdm = state.adminMessages[state.adminMessages.length - 1];
@@ -2293,12 +2346,11 @@
                 `adm_in_${lastAdm.id}`,
                 `💬 رسالة جديدة للإدارة من ${lastAdm.partyLabel || lastAdm.partyPhone}`,
                 lastAdm.text,
-                "admin",
+                { page: "admin", openChat: false },
                 "إشعار للإدارة 🛡️"
               );
             } else if (!state.adminUnlocked && lastAdm.fromAdmin === true) {
-              const drv = state.driverLoggedIn ? getCurrentDriver() : null;
-              const myDrvPhone = normalizePhone(drv && drv.phone);
+              const myDrvPhone = normalizePhone(curDrv && curDrv.phone);
               const myCliPhone = getClientThreadPhone();
               const pKey = normalizePhone(lastAdm.partyPhone);
               if (state.driverLoggedIn && myDrvPhone && pKey === myDrvPhone) {
@@ -2306,15 +2358,15 @@
                   `adm_reply_drv_${lastAdm.id}`,
                   "💬 رد من الإدارة على حسابك",
                   lastAdm.text,
-                  "staff",
-                  isWorkerRole(drv) ? "إشعار للعامل 🧑‍🔧" : "إشعار للسائق 🚛"
+                  { page: "staff", openChat: false },
+                  isWorkerRole(curDrv) ? "إشعار للعامل 🧑‍🔧" : "إشعار للسائق 🚛"
                 );
               } else if (myCliPhone && pKey === myCliPhone) {
                 sendSystemNotification(
                   `adm_reply_cli_${lastAdm.id}`,
                   "💬 رد من الإدارة على طلبك",
                   lastAdm.text,
-                  "ride",
+                  { page: "ride", openChat: false },
                   "إشعار للزبون 🧭"
                 );
               }
@@ -2330,7 +2382,7 @@
                 `admin_new_drv_${newest.phone}`,
                 "🆕 تسجيل جديد بانتظار المراجعة",
                 `${newest.name || newest.phone} (${newest.wilaya || "غير محددة"}) — ${newest.role}`,
-                "admin",
+                { page: "admin", openChat: false },
                 "إشعار للإدارة 🛡️"
               );
             }
@@ -2343,7 +2395,7 @@
                 `admin_topup_${latestTopup.id}`,
                 "💳 طلب شحن رصيد جديد",
                 `${latestTopup.driverName || latestTopup.driverPhone} طلب شحن ${latestTopup.amount} دج`,
-                "admin",
+                { page: "admin", openChat: false },
                 "إشعار للإدارة 🛡️"
               );
             }
@@ -2353,7 +2405,7 @@
               `admin_trip_${t.id}`,
               "📦 طلب رحلة جديد على المنصة",
               `${t.pickup} ← ${t.dropoff} (${t.fare} دج)`,
-              "admin",
+              { page: "admin", openChat: false },
               "إشعار للإدارة 🛡️"
             );
           }
@@ -2365,7 +2417,7 @@
               `trip_new_${t.id}`,
               "🚛 طلب ترحيل جديد على Demov",
               `${t.pickup} ← ${t.dropoff} | المركبة: ${t.vehicle} | السعر: ${t.fare} دج`,
-              "staff",
+              { page: "staff", openChat: false },
               "إشعار للسائق 🚛"
             );
           } else if (prevTrip.id === t.id && prevTrip.fare !== t.fare) {
@@ -2373,7 +2425,7 @@
               `trip_fare_${t.id}_${t.fare}`,
               "💰 الزبون عدّل سعر الطلب",
               `السعر الجديد: ${t.fare} دج (${t.pickup} ← ${t.dropoff})`,
-              "staff",
+              { page: "staff", openChat: false },
               "إشعار للسائق 🚛"
             );
           }
@@ -2386,27 +2438,27 @@
               `offer_${latestOffer.id}`,
               "📩 عرض سعر جديد من سائق",
               `${latestOffer.providerName}: ${latestOffer.price} دج`,
-              "ride",
+              { page: "ride", openChat: false },
               "إشعار للزبون 🧭"
             );
           }
         }
 
-        if (t && t.status === "accepted" && (!prevTrip || prevTrip.status !== "accepted")) {
-          if (state.driverLoggedIn && normalizePhone(t.assignedDriverPhone) === normalizePhone(getCurrentDriver().phone)) {
+        if (t && (t.status === "accepted" || t.status === "started") && (!prevTrip || (prevTrip.status !== "accepted" && prevTrip.status !== "started"))) {
+          if (state.driverLoggedIn && normalizePhone(t.assignedDriverPhone) === normalizePhone(curDrv.phone)) {
             sendSystemNotification(
               `accepted_driver_${t.id}`,
-              "✅ تم تأكيد قبول الرحلة",
-              `الزبون: ${t.clientName} (${t.clientPhone}) — تواصل للتفاهم ثم اضغط بدء الرحلة`,
-              "staff",
+              "✅ تم قبول الرحلة — اضغط للتواصل مع طالب الخدمة",
+              `طالب الخدمة: ${t.clientName} (${t.clientPhone}) • ${t.pickup} ← ${t.dropoff}`,
+              { page: "staff", openChat: true },
               "إشعار للسائق 🚛"
             );
           } else if (isCurrentUserClientOfTrip(t)) {
             sendSystemNotification(
               `accepted_client_${t.id}`,
-              "✅ تم قبول طلبك من سائق",
+              "✅ تم قبول طلبك من سائق — اضغط للتواصل",
               `السائق ${t.providerName} قبل طلبك بسعر ${t.acceptedPrice} دج`,
-              "ride",
+              { page: "ride", openChat: true },
               "إشعار للزبون 🧭"
             );
           }
@@ -2416,9 +2468,9 @@
           if (isCurrentUserClientOfTrip(t)) {
             sendSystemNotification(
               `started_client_${t.id}`,
-              "🚀 بدأت رحلتك الآن",
+              "🚀 بدأت رحلتك الآن — اضغط للمراسلة",
               `السائق ${t.providerName} انطلق في الرحلة بعد التفاهم`,
-              "ride",
+              { page: "ride", openChat: true },
               "إشعار للزبون 🧭"
             );
           }
@@ -2427,34 +2479,32 @@
         if (state.tripMessages.length > prevMsgsLen) {
           const lastMsg = state.tripMessages[state.tripMessages.length - 1];
           if (lastMsg) {
-            const isDriverViewing = state.driverLoggedIn;
-            if (isDriverViewing && lastMsg.sender === "client") {
+            if (state.driverLoggedIn && lastMsg.sender === "client") {
               sendSystemNotification(
                 `msg_${lastMsg.time}`,
-                "💬 رسالة جديدة من الزبون",
+                "💬 رسالة جديدة من طالب الخدمة",
                 lastMsg.text,
-                "staff",
+                { page: "staff", openChat: true },
                 "إشعار للسائق 🚛"
               );
-            } else if (!isDriverViewing && lastMsg.sender === "driver") {
+            } else if (!state.driverLoggedIn && lastMsg.sender === "driver") {
               sendSystemNotification(
                 `msg_${lastMsg.time}`,
                 "💬 رسالة جديدة من السائق",
                 lastMsg.text,
-                "ride",
+                { page: "ride", openChat: true },
                 "إشعار للزبون 🧭"
               );
             }
           }
         }
 
-        const curDrv = getCurrentDriver();
         if (state.driverLoggedIn && curDrv.balance > prevBalance) {
           sendSystemNotification(
             `balance_${curDrv.balance}_${curDrv.approvedTopupsCount}`,
             "💳 تم شحن رصيد النقاط",
             `رصيدك الحالي أصبح ${curDrv.balance} دج`,
-            "staff",
+            { page: "staff", openChat: false },
             "إشعار للسائق 🚛"
           );
         }
@@ -2464,15 +2514,15 @@
               `docs_ok_${curDrv.phone}_${curDrv.modifiedAt}`,
               "✅ تم قبول وثائقك من الإدارة",
               "تم التحقق من بطاقة التعريف وصورة السيلفي بنجاح",
-              "staff",
+              { page: "staff", openChat: false },
               "إشعار للسائق 🚛"
             );
           } else if (curDrv.docsStatus === "rejected") {
             sendSystemNotification(
               `docs_rej_${curDrv.phone}_${curDrv.modifiedAt}`,
-              "❌ تم رفض وثائقك — أعد التحميل",
-              "يرجى إعادة تحميل صورة واضحة لبطاقة التعريف والسيلفي",
-              "staff",
+              "❌ تم رفض وثائقك",
+              "تواصل مع الإدارة عبر زر الرسائل لمزيد من التفاصيل",
+              { page: "staff", openChat: false },
               "إشعار للسائق 🚛"
             );
           }
@@ -2561,6 +2611,7 @@
             const prevAdminMsgsLen = state.adminMessages.length;
             const prevBalance = getCurrentDriver().balance;
             const prevDocsStatus = getCurrentDriver().docsStatus;
+            const prevApprovedByAdmin = getCurrentDriver().approvedByAdmin;
             const prevDriversCount = state.drivers.length;
             const prevPendingTopupsCount = state.topupRequests.filter((r) => r.status === "pending").length;
 
@@ -2568,13 +2619,13 @@
               applySnapshot(remoteState, false);
               if (state.adminUnlocked) await loadPrivateForAdmin();
               writeLocalOnly();
-              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen);
+              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen, prevApprovedByAdmin);
               if (hasLocalOnly(remoteState)) await pushStateToCloud("merge_to_cloud");
             } else {
               const changed = mergeRemoteRecords(remoteState);
               if (state.adminUnlocked) await loadPrivateForAdmin();
               if (changed) writeLocalOnly();
-              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen);
+              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen, prevApprovedByAdmin);
               if ((state.updatedAt || 0) > remoteState.updatedAt || hasLocalOnly(remoteState)) {
                 await pushStateToCloud("local_to_cloud");
               }
@@ -3053,9 +3104,9 @@
           if (state.activeTrip.clientNotification && !state.activeTrip.clientNotification.seen) {
             sendSystemNotification(
               `client_notif_${state.activeTrip.id}_${state.activeTrip.status}`,
-              "🔔 إشعار Demov",
+              "🔔 إشعار Demov — اضغط للتواصل مع السائق",
               state.activeTrip.clientNotification.message,
-              "ride",
+              { page: "ride", openChat: true },
               "إشعار للزبون 🧭"
             );
             state.activeTrip.clientNotification.seen = true;
@@ -3171,7 +3222,7 @@
         state.activeTrip.feeDeducted = false;
         state.activeTrip.clientNotification = {
           forClientPhone: cleanClientPhone,
-          message: `تم قبول طلبك من طرف السائق ${providerName} بسعر ${price} دج — يرجى التفاهم لبدء الرحلة`,
+          message: `تم قبول طلبك من طرف السائق ${providerName} بسعر ${price} دج — اضغط للتواصل والتفاهم`,
           seen: false,
           createdAt: Date.now()
         };
@@ -3180,9 +3231,9 @@
         persistAndSync("trip_accepted");
         sendSystemNotification(
           `local_accept_${state.activeTrip.id}`,
-          "✅ تم قبول الطلب",
-          `السائق ${providerName} • السعر ${price} دج`,
-          state.driverLoggedIn ? "staff" : "ride",
+          "✅ تم قبول الطلب — اضغط للتواصل مع طالب الخدمة",
+          `طالب الخدمة: ${state.activeTrip.clientName} (${cleanClientPhone}) • السعر ${price} دج`,
+          state.driverLoggedIn ? { page: "staff", openChat: true } : { page: "ride", openChat: true },
           state.driverLoggedIn ? "إشعار للسائق 🚛" : "إشعار للزبون 🧭"
         );
         renderTripStages();
@@ -3205,7 +3256,7 @@
         state.activeTrip.startedAt = Date.now();
         state.activeTrip.clientNotification = {
           forClientPhone: normalizePhone(state.activeTrip.clientPhone),
-          message: `بدأ السائق ${state.activeTrip.providerName} الرحلة بعد التفاهم معك`,
+          message: `بدأ السائق ${state.activeTrip.providerName} الرحلة بعد التفاهم معك — اضغط للمراسلة`,
           seen: false,
           createdAt: Date.now()
         };
@@ -3213,9 +3264,9 @@
         persistAndSync("trip_started");
         sendSystemNotification(
           `local_start_${state.activeTrip.id}`,
-          "🚀 بدأت الرحلة",
+          "🚀 بدأت الرحلة — اضغط للتواصل مع طالب الخدمة",
           `سيتم خصم ${tripPointsCost} دج بعد تأكيد الطرفين لوصول الرحلة`,
-          "staff",
+          { page: "staff", openChat: true },
           "إشعار للسائق 🚛"
         );
         renderTripStages();
@@ -3338,7 +3389,7 @@
           }
           box.innerHTML = state.tripMessages.map((m) => `
             <div class="${m.sender === "driver" ? "bubble-driver" : "bubble-client"}">
-              <div style="font-size:10px;opacity:0.85;font-weight:800;">${m.sender === "driver" ? "السائق" : "الزبون"}</div>
+              <div style="font-size:10px;opacity:0.85;font-weight:800;">${m.sender === "driver" ? "السائق" : "طالب الخدمة"}</div>
               <div>${escHtml(m.text)}</div>
             </div>
           `).join("");
@@ -3472,6 +3523,7 @@
 
         const secretHash = await hashSecret(pass);
         const welcomeBonus = worker ? 0 : WELCOME_BONUS;
+        const hasAnyDoc = Boolean(state.regDraft.idData || state.regDraft.selfieData);
         state.currentDriverPhone = phone;
         state.driverLoggedIn = true;
 
@@ -3485,6 +3537,7 @@
           idCardName: state.regDraft.idName,
           selfieData: state.regDraft.selfieData,
           selfieName: state.regDraft.selfieName,
+          docsSubmitted: hasAnyDoc,
           docsStatus: "pending",
           online: true,
           approvedByAdmin: false,
@@ -3506,7 +3559,7 @@
         renderStaffAdminMessages();
         if (state.adminUnlocked) renderAdminPanel();
         showToast(worker
-          ? `تم إنشاء الحساب (${created.name}) — بياناتك سرية وتظهر للإدارة فقط`
+          ? `تم إرسال طلب (${created.name}) للإدارة وإخفاء الوثائق من حسابك`
           : `تم إنشاء الحساب (${created.name}) مع هدية ترحيبية ${WELCOME_BONUS} دج 🎁`
         );
       }
@@ -3546,6 +3599,7 @@
         if (loginResp && loginResp.driver) {
           PRIV_D.forEach((k) => { if (loginResp.driver[k]) found[k] = loginResp.driver[k]; });
           if (loginResp.driver.role) found.role = loginResp.driver.role;
+          if (loginResp.driver.idCardData || loginResp.driver.selfieData) found.docsSubmitted = true;
         }
 
         await requestNotificationPermission(true);
@@ -3666,8 +3720,15 @@
         setDocPreview("driverSelfiePreview", "driverSelfieStatus", rd.selfieData, rd.selfieName, "لم يتم تحميل صورة السيلفي بعد", "تم تحميل السيلفي");
 
         const drv = state.driverLoggedIn ? getCurrentDriver() : null;
-        setDocPreview("driverProfileIdPreview", "driverProfileIdStatus", drv && drv.idCardData, drv && drv.idCardName, "حالة البطاقة: غير محمّلة", "تم تحميل البطاقة");
-        setDocPreview("driverProfileSelfiePreview", "driverProfileSelfieStatus", drv && drv.selfieData, drv && drv.selfieName, "حالة السيلفي: غير محمّلة", "تم تحميل السيلفي");
+        const hideProfileDocs = Boolean(drv && (drv.docsSubmitted || drv.idCardData || drv.selfieData || drv.idCardName || drv.selfieName || drv.docsStatus === "approved"));
+        const profDocsWrap = $("driverProfileDocsSection");
+        if (profDocsWrap) {
+          profDocsWrap.style.display = hideProfileDocs ? "none" : "block";
+        }
+        if (!hideProfileDocs) {
+          setDocPreview("driverProfileIdPreview", "driverProfileIdStatus", drv && drv.idCardData, drv && drv.idCardName, "حالة البطاقة: غير محمّلة", "تم تحميل البطاقة");
+          setDocPreview("driverProfileSelfiePreview", "driverProfileSelfieStatus", drv && drv.selfieData, drv && drv.selfieName, "حالة السيلفي: غير محمّلة", "تم تحميل السيلفي");
+        }
 
         setDocPreview("workersIdCardPreview", "workersIdCardStatus", state.workersIdCardData, state.workersIdCardName, "لم يتم تحميل بطاقة العمّال بعد", "تم تحميل بطاقة العمّال");
       }
@@ -3694,6 +3755,8 @@
         const permBadge = $("driverAdminPermBadge");
         const docsBadge = $("driverDocsStatusBadge");
         const worker = isWorkerRole(drv);
+        const docsHidden = Boolean(drv.docsSubmitted || drv.idCardData || drv.selfieData || drv.idCardName || drv.selfieName || drv.docsStatus === "approved");
+
         $("loggedDriverInfo").textContent = `${worker ? "🧑‍🔧" : "🚛"} ${drv.name || "عضو Demov"} • ${drv.phone}`;
         $("loggedDriverWilaya").textContent = drv.wilaya ? `📍 الولاية: ${drv.wilaya}` : "";
         permBadge.textContent = drv.approvedByAdmin
@@ -3702,9 +3765,9 @@
         permBadge.style.color = drv.approvedByAdmin ? "var(--green)" : (drv.wasApproved ? "var(--red)" : "var(--amber)");
 
         if (docsBadge) {
-          if (drv.docsStatus === "approved") {
-            docsBadge.textContent = "الملفات والصور: مقبولة من الإدارة ✅";
-            docsBadge.style.color = "var(--green)";
+          if (docsHidden) {
+            docsBadge.textContent = "🔒 الوثائق مُرسلة للإدارة ومخفية من حسابك";
+            docsBadge.style.color = "var(--blue)";
           } else if (drv.docsStatus === "rejected") {
             docsBadge.textContent = "الملفات والصور: مرفوضة — يرجى إعادة تحميل صور واضحة ❌";
             docsBadge.style.color = "var(--red)";
@@ -3717,14 +3780,14 @@
         const showFee = drv.approvedByAdmin && !worker;
         if ($("driverFeeNotice")) $("driverFeeNotice").style.display = showFee ? "" : "none";
         if ($("driverPerTripDeductionInfo")) $("driverPerTripDeductionInfo").style.display = showFee ? "" : "none";
-        ["driverWalletCard", "staffIncomingTitle", "staffIncomingBox"].forEach((id) => {
+        ["driverWalletCard", "staffIncomingTitle", "staffIncomingBox", "driverOnlineToggleRow"].forEach((id) => {
           if ($(id)) $(id).style.display = worker ? "none" : "";
         });
         if ($("driverWorkerNote")) {
           $("driverWorkerNote").style.display = worker ? "block" : "none";
           $("driverWorkerNote").textContent = drv.approvedByAdmin
-            ? "✅ تم قبول حسابك كعامل. بياناتك محفوظة لدى الإدارة فقط."
-            : "⏳ حسابك قيد المراجعة من الإدارة. سيتم تفعيله بعد التحقق من بطاقتك وصورتك.";
+            ? "✅ تم قبول حسابك كعامل. يمكنك التواصل مع الإدارة مباشرة عبر زر الرسائل."
+            : "⏳ حسابك قيد المراجعة لدى الإدارة. يمكنك التواصل مع الإدارة مباشرة عبر زر الرسائل.";
         }
         if (worker) {
           $("btnStaffOnline").textContent = drv.online ? "متاح للعمل" : "غير متاح";
@@ -3789,11 +3852,11 @@
           chatBox.classList.add("open");
           acceptedCard.style.display = "block";
           $("driverAcceptedClientPhone").textContent =
-            `📞 هاتف الزبون (${state.activeTrip.clientName}): ${state.activeTrip.clientPhone}`;
+            `📞 هاتف طالب الخدمة (${state.activeTrip.clientName}): ${state.activeTrip.clientPhone}`;
           const isStarted = state.activeTrip.status === "started";
           $("driverTripPhaseStatus").textContent = isStarted
             ? `الرحلة جارية (${state.activeTrip.acceptedPrice} دج) — اضغط "تأكيد إنهاء الرحلة" عند الوصول ليُخصم الرصيد بعد تأكيد الزبون`
-            : `الرحلة مقبولة (${state.activeTrip.acceptedPrice} دج) — تفاهم مع الزبون ثم اضغط "بدء الرحلة"`;
+            : `الرحلة مقبولة (${state.activeTrip.acceptedPrice} دج) — تفاهم مع طالب الخدمة ثم اضغط "بدء الرحلة"`;
           $("btnDriverComplete").style.display = isStarted && !state.activeTrip.driverDone ? "block" : "none";
           if (isStarted && state.activeTrip.driverDone) $("driverTripPhaseStatus").textContent = "✅ أكدت الوصول — بانتظار تأكيد الزبون ليُخصم الرصيد";
           $("btnDriverStartTrip").disabled = isStarted;
@@ -4226,9 +4289,9 @@
           $("animatedNotifBanner").classList.remove("show");
         });
         $("animatedNotifBanner").addEventListener("click", () => {
-          const target = activeNotifTargetPage;
+          const act = activeNotifAction;
           $("animatedNotifBanner").classList.remove("show");
-          if (target) openPage(target);
+          executeNotificationAction(act);
         });
 
         $("btnEnableNotifications").addEventListener("click", () => requestNotificationPermission(false));
@@ -4424,12 +4487,13 @@
           try {
             drv.idCardData = await readFileAsDataUrl(file);
             drv.idCardName = file.name;
+            drv.docsSubmitted = true;
             drv.docsStatus = "pending";
             upsertDriverRecord(drv);
             persistAndSync("driver_id_uploaded");
             renderDriverScreen();
             if (state.adminUnlocked) renderAdminPanel();
-            showToast("تم رفع بطاقة التعريف — بانتظار مراجعة الإدارة");
+            showToast("تم إرسال بطاقة التعريف للإدارة وإخفاؤها من حسابك");
           } catch (_) {
             showToast("تعذر قراءة الملف");
           }
@@ -4446,12 +4510,13 @@
           try {
             drv.selfieData = await readFileAsDataUrl(file);
             drv.selfieName = file.name;
+            drv.docsSubmitted = true;
             drv.docsStatus = "pending";
             upsertDriverRecord(drv);
             persistAndSync("driver_selfie_uploaded");
             renderDriverScreen();
             if (state.adminUnlocked) renderAdminPanel();
-            showToast("تم رفع صورة السيلفي — بانتظار مراجعة الإدارة");
+            showToast("تم إرسال صورة السيلفي للإدارة وإخفاؤها من حسابك");
           } catch (_) {
             showToast("تعذر قراءة الملف");
           }
@@ -4494,6 +4559,7 @@
         $("btnToggleSound").addEventListener("click", () => {
           state.soundEnabled = !state.soundEnabled;
           $("btnToggleSound").textContent = state.soundEnabled ? "🔔 الرنين والصوت: مفعّل" : "🔕 الرنين والصوت: مكتوم";
+          if (state.soundEnabled) playRingTone();
           saveLocal();
         });
 
