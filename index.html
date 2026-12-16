@@ -480,7 +480,7 @@
 
     .doc-preview-img {
       width: 100%;
-      max-height: 130px;
+      max-height: 150px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -653,6 +653,7 @@
       font-size: 13px;
       margin-bottom: 8px;
       color: var(--ink);
+      font-family: inherit;
     }
 
     input[type="file"] {
@@ -671,6 +672,12 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
 
     @media (max-width: 520px) {
@@ -743,6 +750,19 @@
       display: block;
     }
 
+    .admin-support-box {
+      margin-top: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 15px;
+      padding: 10px;
+      display: none;
+    }
+
+    .admin-support-box.open {
+      display: block;
+    }
+
     .chat-stream {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -777,15 +797,170 @@
       font-size: 12px;
     }
 
+    .bubble-admin {
+      align-self: flex-start;
+      max-width: 85%;
+      background: #1d4ed8;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .bubble-party {
+      align-self: flex-end;
+      max-width: 85%;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .animated-notif-banner {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 150;
+      width: 92vw;
+      max-width: 430px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border: 1.5px solid #f97316;
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.42);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease;
+      cursor: pointer;
+    }
+
+    .animated-notif-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      animation: notifRingPulse 0.6s ease;
+    }
+
+    @keyframes notifRingPulse {
+      0% { transform: translateX(-50%) scale(0.95); }
+      45% { transform: translateX(-50%) scale(1.02); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    .notif-app-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: notifBellBounce 1.1s ease-in-out infinite;
+    }
+
+    @keyframes notifBellBounce {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+
+    .notif-content {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .notif-role-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #ea580c;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .notif-title-text {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-body-text {
+      font-size: 11px;
+      color: #e2e8f0;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .notif-close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .admin-doc-folder {
+      margin-top: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .admin-doc-folder summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #1e3a8a;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .admin-doc-folder summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .admin-doc-folder[open] summary {
+      border-bottom: 1px solid #bfdbfe;
+    }
+
+    .admin-doc-folder-body {
+      padding: 8px 10px;
+    }
+
     .toast-banner {
       position: fixed;
-      top: 66px;
+      bottom: 68dvh;
       left: 50%;
       transform: translateX(-50%);
       z-index: 120;
       background: var(--ink);
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
@@ -808,6 +983,16 @@
   <div id="fullMap"></div>
   <div id="toastBanner" class="toast-banner"></div>
 
+  <div id="animatedNotifBanner" class="animated-notif-banner" role="alert">
+    <img id="notifAppIcon" class="notif-app-icon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png" alt="Demov" />
+    <div class="notif-content">
+      <span id="notifRoleTag" class="notif-role-tag">إشعار</span>
+      <div id="notifTitleText" class="notif-title-text"></div>
+      <div id="notifBodyText" class="notif-body-text"></div>
+    </div>
+    <button type="button" id="btnCloseAnimatedNotif" class="notif-close-btn" aria-label="إغلاق">✕</button>
+  </div>
+
   <div class="floating-topbar">
     <button type="button" class="icon-fab" id="btnOpenDrawer" aria-label="القائمة">☰</button>
     <div class="top-status-pill">
@@ -828,7 +1013,7 @@
       </div>
       <div>
         <div style="font-size:16px;font-weight:900;">Demov</div>
-        
+        <div style="font-size:11px;color:var(--muted);font-weight:700;">الترحيل ونقل الأثاث</div>
       </div>
     </div>
 
@@ -914,7 +1099,7 @@
               </select>
             </div>
             <div id="workersIdUploadWrap" style="display:none;margin-top:8px;" class="doc-upload-box">
-              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية الخاصة بالعمال (اختياري/توثيق)</div>
+              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية الخاصة بالعمال (تُرسل للإدارة فقط)</div>
               <input type="file" id="workersIdCardInput" accept="image/*" style="margin-bottom:4px;" />
               <div id="workersIdCardStatus" style="color:var(--muted);">لم يتم تحميل بطاقة العمّال بعد</div>
               <img id="workersIdCardPreview" class="doc-preview-img" alt="بطاقة تعريف العمّال" style="display:none;" />
@@ -944,6 +1129,16 @@
           </div>
 
           <button type="button" class="btn btn-primary" id="btnStartBidding">إرسال الطلب واستقبال العروض</button>
+        </div>
+
+        <button type="button" class="btn btn-blue" style="width:100%;margin-top:8px;" id="btnToggleClientAdminChat">💬 مراسلة الإدارة</button>
+        <div class="admin-support-box" id="clientAdminChatBox">
+          <div style="font-weight:900;font-size:12px;margin-bottom:6px;color:#1e3a8a;">💬 محادثة الزبون مع الإدارة</div>
+          <div class="chat-stream" id="clientAdminChatStream"></div>
+          <form id="clientAdminChatForm" style="display:flex;gap:6px;">
+            <input type="text" id="clientAdminChatInput" placeholder="اكتب رسالتك للإدارة..." style="margin:0;flex:1;background:#fff;" required />
+            <button type="submit" class="btn btn-blue" style="padding:8px 14px;">إرسال</button>
+          </form>
         </div>
 
         <div id="stageBidding" style="display:none;">
@@ -1017,30 +1212,33 @@
             </div>
 
             <div id="driverRegisterForm">
-              <div style="font-weight:900;font-size:13px;margin-bottom:8px;">إنشاء حساب سائق جديد</div>
-              <input type="text" id="driverRegName" placeholder="الاسم الكامل للسائق *" />
-              <input type="tel" id="driverRegPhone" placeholder="رقم هاتف السائق *" dir="ltr" />
+              <div style="font-weight:900;font-size:13px;margin-bottom:8px;">إنشاء حساب جديد (بياناتك سرية وتظهر للإدارة فقط)</div>
+              <input type="text" id="driverRegName" placeholder="الاسم واللقب الكامل *" />
+              <input type="tel" id="driverRegPhone" placeholder="رقم الهاتف *" dir="ltr" />
+              <select id="driverRegWilaya">
+                <option value="">اختر الولاية *</option>
+              </select>
               <input type="password" id="driverRegPass" placeholder="اختر كلمة سر للحساب *" autocomplete="new-password" />
               <select id="driverRegRole">
                 <option value="سائق مركبة">سائق مركبة (Harbin / Fourgon / Camion)</option>
                 <option value="عامل توضيب ورفع">عامل توضيب ورفع</option>
               </select>
               <div id="driverRegHint" style="display:none;font-size:11px;font-weight:800;color:#0369a1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px;margin-bottom:8px;">
-                حساب العامل: رقم الهاتف + بطاقة التعريف + صورة سيلفي فقط، دون أي شحن أو رصيد.
+                حساب العامل: الاسم واللقب + رقم الهاتف + الولاية + بطاقة التعريف + صورة سيلفي فقط، دون أي شحن أو رصيد.
               </div>
               <div class="doc-upload-box">
-                <div id="driverRegIdTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية الخاصة بالسائق</div>
+                <div id="driverRegIdTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)</div>
                 <input type="file" id="driverIdCardInput" accept="image/*" style="margin-bottom:4px;" />
                 <div id="driverIdCardStatus" style="color:var(--muted);">لم يتم تحميل بطاقة التعريف بعد</div>
                 <img id="driverIdCardPreview" class="doc-preview-img" alt="بطاقة تعريف السائق" style="display:none;" />
               </div>
               <div class="doc-upload-box">
-                <div id="driverRegSelfieTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة سيلفي لوجهك</div>
+                <div id="driverRegSelfieTitle" style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة سيلفي لوجهك (تظهر للإدارة فقط)</div>
                 <input type="file" id="driverSelfieInput" accept="image/*" capture="user" style="margin-bottom:4px;" />
                 <div id="driverSelfieStatus" style="color:var(--muted);">لم يتم تحميل صورة السيلفي بعد</div>
                 <img id="driverSelfiePreview" class="doc-preview-img" alt="صورة سيلفي" style="display:none;" />
               </div>
-              <button type="button" class="btn btn-primary" id="btnDriverRegisterSubmit">إنشاء حساب سائق جديد</button>
+              <button type="button" class="btn btn-primary" id="btnDriverRegisterSubmit">إنشاء حساب جديد</button>
             </div>
 
             <div id="driverLoginForm" style="display:none;">
@@ -1054,25 +1252,36 @@
 
         <div id="driverAuthenticatedBody" style="display:none;">
           <div class="driver-notice-banner" id="driverFeeNotice" style="display:none;">
-            📢 تخصم الشركة <strong>100 دج ثابتة على كل رحلة من رصيدك</strong> ويتم خصمها <strong>عند بداية الرحلة وبعد التفاهم مع الزبون</strong> (وليس عند مجرد القبول)، <strong>والسعر تحدده أنت بحرية</strong>.
+            📢 تخصم الشركة <strong>100 دج ثابتة على كل رحلة من رصيدك</strong> ويتم خصمها <strong>عند إنهاء الرحلة وبعد التفاهم مع الزبون</strong>، <strong>والسعر تحدده أنت بحرية</strong>.
           </div>
 
           <div class="list-card" style="margin-top:0;margin-bottom:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div>
                 <div style="font-weight:900;font-size:13px;" id="loggedDriverInfo"></div>
+                <div style="font-size:11px;color:var(--muted);font-weight:800;" id="loggedDriverWilaya"></div>
                 <div style="font-size:11px;font-weight:800;" id="driverAdminPermBadge"></div>
+                <div style="font-size:11px;font-weight:800;" id="driverDocsStatusBadge"></div>
               </div>
               <button type="button" class="btn btn-soft" style="padding:5px 10px;font-size:11px;" id="btnDriverLogout">خروج</button>
             </div>
+            <button type="button" class="btn btn-blue" style="width:100%;margin-top:8px;" id="btnToggleStaffAdminChat">💬 مراسلة الإدارة</button>
+            <div class="admin-support-box" id="staffAdminChatBox">
+              <div style="font-weight:900;font-size:12px;margin-bottom:6px;color:#1e3a8a;" id="staffAdminChatTitle">💬 محادثة مع الإدارة</div>
+              <div class="chat-stream" id="staffAdminChatStream"></div>
+              <form id="staffAdminChatForm" style="display:flex;gap:6px;">
+                <input type="text" id="staffAdminChatInput" placeholder="اكتب رسالتك للإدارة..." style="margin:0;flex:1;background:#fff;" required />
+                <button type="submit" class="btn btn-blue" style="padding:8px 14px;">إرسال</button>
+              </form>
+            </div>
             <div class="doc-upload-box">
-              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية للسائق</div>
+              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)</div>
               <input type="file" id="driverProfileIdInput" accept="image/*" style="margin-bottom:4px;" />
               <div id="driverProfileIdStatus" style="color:var(--muted);">حالة البطاقة: غير محمّلة</div>
               <img id="driverProfileIdPreview" class="doc-preview-img" alt="بطاقة التعريف الوطنية" style="display:none;" />
             </div>
             <div class="doc-upload-box">
-              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة السيلفي</div>
+              <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🤳 صورة السيلفي (تظهر للإدارة فقط)</div>
               <input type="file" id="driverProfileSelfieInput" accept="image/*" capture="user" style="margin-bottom:4px;" />
               <div id="driverProfileSelfieStatus" style="color:var(--muted);">حالة السيلفي: غير محمّلة</div>
               <img id="driverProfileSelfiePreview" class="doc-preview-img" alt="صورة سيلفي" style="display:none;" />
@@ -1103,7 +1312,7 @@
             </div>
 
             <div style="display:none;font-size:11px;color:#15803d;margin-bottom:6px;" id="driverPerTripDeductionInfo">
-              الخصم عند بداية الرحلة: 100 دج / رحلة
+              الخصم عند إتمام الرحلة: 100 دج / رحلة
             </div>
 
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
@@ -1153,19 +1362,39 @@
           <button type="button" class="btn btn-primary" id="btnAdminLogin">دخول لوحة الإدارة</button>
         </div>
         <div id="adminDashboardBox" style="display:none;">
-          <div class="list-card" style="margin-top:0;">
-            <div style="font-weight:900;font-size:12px;margin-bottom:6px;">💳 رقم بريدي موب الحالي: <span id="adminBaridiCurrent" dir="ltr"></span></div>
-            <div style="display:flex;gap:6px;">
-              <input type="text" id="adminBaridiInput" inputmode="numeric" dir="ltr" placeholder="الرقم الجديد" />
-              <button type="button" class="btn btn-blue" style="padding:6px 12px;font-size:12px;" id="btnAdminChangeBaridi">تغيير</button>
-            </div>
-          </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:13px;">التحكم في السواق والشحن والرحلة التجريبية</strong>
+            <strong style="font-size:13px;">🛡️ لوحة تحكم الإدارة الكاملة</strong>
             <button type="button" class="btn btn-soft" style="padding:5px 10px;font-size:11px;" id="btnAdminSync">مزامنة الخادم</button>
           </div>
 
-          <div class="list-card" style="background:#eff6ff;border-color:#93c5fd;margin-top:0;">
+          <div class="list-card" style="background:#fff7ed;border-color:#fdba74;margin-top:0;">
+            <div style="font-weight:900;font-size:12px;color:#9a3412;margin-bottom:6px;">📏 التحكم في سعر الكيلومتر المعمول به (دج / كم)</div>
+            <div class="grid-3">
+              <div>
+                <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">🚐 Harbin</label>
+                <input type="number" min="10" class="adm-input" id="adminRateHarbin" style="margin:0;background:#fff;text-align:center;font-weight:900;" />
+              </div>
+              <div>
+                <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">🚚 Fourgon</label>
+                <input type="number" min="10" class="adm-input" id="adminRateFourgon" style="margin:0;background:#fff;text-align:center;font-weight:900;" />
+              </div>
+              <div>
+                <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">🏗️ Camion</label>
+                <input type="number" min="10" class="adm-input" id="adminRateCamion" style="margin:0;background:#fff;text-align:center;font-weight:900;" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top:8px;padding:8px;font-size:12px;" id="btnAdminSaveRates">💾 حفظ تسعيرة الكيلومتر</button>
+          </div>
+
+          <div class="list-card">
+            <div style="font-weight:900;font-size:12px;margin-bottom:6px;">💳 رقم بريدي موب الحالي: <span id="adminBaridiCurrent" dir="ltr"></span></div>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="adminBaridiInput" inputmode="numeric" dir="ltr" placeholder="الرقم الجديد" style="margin:0;" />
+              <button type="button" class="btn btn-blue" style="padding:6px 12px;font-size:12px;" id="btnAdminChangeBaridi">تغيير</button>
+            </div>
+          </div>
+
+          <div class="list-card" style="background:#eff6ff;border-color:#93c5fd;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <div>
                 <div style="font-weight:900;color:#1e3a8a;">🧪 وضع الرحلة التجريبية (أول رحلة فقط)</div>
@@ -1175,6 +1404,7 @@
             </div>
           </div>
 
+          <div id="adminSupportInboxBox"></div>
           <div id="adminDriversBox"></div>
           <div id="adminWorkersBox"></div>
           <div id="adminTopupsBox"></div>
@@ -1189,12 +1419,12 @@
       const APP_ICON_URL = "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png";
       const WORKER_URL = "https://demovdz.rabahhe337.workers.dev";
       let BARIDIMOB_ACCOUNT = "002075403088";
-      const STORAGE_KEY = "demov_app_state_v11";
-      
+      const STORAGE_KEY = "demov_app_state_v12";
+
       const WORKER_UNIT_PRICE = 1500;
       const WORKER_ROLE = "عامل توضيب ورفع";
-      const PRIV_D = ["idCardData","idCardName","selfieData","selfieName","passwordHash"];
-      const TRIP_FEE = 100; // خصم ثابت لكل رحلة بالدينار
+      const PRIV_D = ["name", "wilaya", "idCardData", "idCardName", "selfieData", "selfieName", "passwordHash"];
+      const TRIP_FEE = 100;
 
       const WILAYAS_COORDS = {
         "الجزائر": [36.7538, 3.0588],
@@ -1250,21 +1480,21 @@
         "المغير": [33.9500, 5.9167]
       };
 
-      const RATE_PER_KM = { Harbin: 70, Fourgon: 95, Camion: 150 };
       const BASE_FARE = { Harbin: 3000, Fourgon: 4500, Camion: 7000 };
-
       const notifiedEventIds = new Set();
 
       function makeDefaultDriverAccount(partial) {
         return {
-          name: (partial && partial.name) || "سائق Demov",
+          name: (partial && partial.name) || "",
           phone: normalizePhone(partial && partial.phone),
+          wilaya: (partial && partial.wilaya) || "",
           passwordHash: (partial && partial.passwordHash) || "",
           role: (partial && partial.role) || "سائق مركبة",
           idCardData: (partial && partial.idCardData) || "",
           idCardName: (partial && partial.idCardName) || "",
           selfieData: (partial && partial.selfieData) || "",
           selfieName: (partial && partial.selfieName) || "",
+          docsStatus: (partial && partial.docsStatus) || "pending",
           modifiedAt: typeof (partial && partial.modifiedAt) === "number" ? partial.modifiedAt : 0,
           wasApproved: Boolean(partial && (partial.wasApproved || partial.approvedByAdmin)),
           online: typeof (partial && partial.online) === "boolean" ? partial.online : true,
@@ -1278,6 +1508,7 @@
 
       const state = {
         updatedAt: 0,
+        ratePerKm: { Harbin: 70, Fourgon: 95, Camion: 150 },
         fare: 5000,
         suggestedFare: 5000,
         distanceKm: 0,
@@ -1295,7 +1526,9 @@
         regDraft: { idData: "", idName: "", selfieData: "", selfieName: "" },
         driverLoggedIn: false,
         currentDriverPhone: "",
+        currentDriverSelf: null,
         drivers: [],
+        deletedPhones: [],
         staffOnline: true,
         driverApprovedByAdmin: false,
         trialModeEnabled: true,
@@ -1313,6 +1546,7 @@
         offers: [],
         ads: [],
         tripMessages: [],
+        adminMessages: [],
         staffProfile: makeDefaultDriverAccount({ online: true, approvedByAdmin: false }),
         timerId: null,
         secondsLeft: 120
@@ -1342,11 +1576,15 @@
       const TOPUP_RANK = { pending: 0, cancelled: 1, approved: 2 };
 
       function mergeDriverLists(localList, remoteList) {
+        const deletedSet = new Set((state.deletedPhones || []).map(normalizePhone));
         const map = new Map();
-        (localList || []).forEach((d) => { const p = normalizePhone(d.phone); if (p) map.set(p, d); });
+        (localList || []).forEach((d) => {
+          const p = normalizePhone(d.phone);
+          if (p && !deletedSet.has(p)) map.set(p, d);
+        });
         (remoteList || []).forEach((r) => {
           const p = normalizePhone(r && r.phone);
-          if (!p) return;
+          if (!p || deletedSet.has(p)) return;
           const l = map.get(p);
           if (!l || (r.modifiedAt || 0) >= (l.modifiedAt || 0)) {
             const m = makeDefaultDriverAccount(r);
@@ -1363,9 +1601,18 @@
         (remoteList || []).forEach((r) => {
           if (!r || !r.id) return;
           const l = map.get(r.id);
-          if (!l || (TOPUP_RANK[r.status] || 0) > (TOPUP_RANK[l.status] || 0)) map.set(r.id, l ? { ...r, receiptData: r.receiptData || l.receiptData || "" } : r);
+          if (!l || (TOPUP_RANK[r.status] || 0) > (TOPUP_RANK[l.status] || 0)) {
+            map.set(r.id, l ? { ...r, receiptData: r.receiptData || l.receiptData || "" } : r);
+          }
         });
         return Array.from(map.values()).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+      }
+
+      function mergeAdminMessages(localList, remoteList) {
+        const map = new Map();
+        (localList || []).forEach((m) => { if (m && m.id) map.set(m.id, m); });
+        (remoteList || []).forEach((m) => { if (m && m.id) map.set(m.id, m); });
+        return Array.from(map.values()).sort((a, b) => (a.time || 0) - (b.time || 0)).slice(-300);
       }
 
       function hasLocalOnly(remote) {
@@ -1379,16 +1626,25 @@
           const r = rt.get(t.id);
           if (!r || (TOPUP_RANK[t.status] || 0) > (TOPUP_RANK[r.status] || 0)) return true;
         }
+        const rm = new Set((remote.adminMessages || []).map((m) => m && m.id));
+        for (const m of state.adminMessages) {
+          if (m && m.id && !rm.has(m.id)) return true;
+        }
         return false;
       }
 
       function mergeRemoteRecords(remote) {
         if (!remote) return false;
-        const before = JSON.stringify([state.drivers, state.topupRequests]);
+        const before = JSON.stringify([state.drivers, state.topupRequests, state.adminMessages]);
+        if (Array.isArray(remote.deletedPhones)) {
+          const s = new Set([...(state.deletedPhones || []), ...remote.deletedPhones].map(normalizePhone));
+          state.deletedPhones = Array.from(s).filter(Boolean);
+        }
         state.drivers = mergeDriverLists(state.drivers, remote.drivers);
         state.topupRequests = mergeTopupLists(state.topupRequests, remote.topupRequests);
+        state.adminMessages = mergeAdminMessages(state.adminMessages, remote.adminMessages);
         syncCurrentDriverToLegacyFields();
-        return before !== JSON.stringify([state.drivers, state.topupRequests]);
+        return before !== JSON.stringify([state.drivers, state.topupRequests, state.adminMessages]);
       }
 
       function getCurrentDriver() {
@@ -1396,15 +1652,21 @@
         if (curPhone) {
           const found = state.drivers.find((d) => normalizePhone(d.phone) === curPhone);
           if (found) return found;
+          if (state.currentDriverSelf && normalizePhone(state.currentDriverSelf.phone) === curPhone) {
+            return state.currentDriverSelf;
+          }
         }
-        if (state.drivers.length > 0) return state.drivers[0];
-        return state.staffProfile;
+        if (state.adminUnlocked && state.drivers.length > 0) return state.drivers[0];
+        return state.currentDriverSelf || state.staffProfile;
       }
 
       function syncCurrentDriverToLegacyFields() {
         const drv = getCurrentDriver();
         state.staffProfile = makeDefaultDriverAccount(drv);
-        state.currentDriverPhone = normalizePhone(drv.phone);
+        if (state.driverLoggedIn && normalizePhone(drv.phone)) {
+          state.currentDriverPhone = normalizePhone(drv.phone);
+          state.currentDriverSelf = makeDefaultDriverAccount(drv);
+        }
         state.staffOnline = drv.online;
         state.driverApprovedByAdmin = drv.approvedByAdmin;
         state.driverCompletedTrips = drv.completedTrips;
@@ -1416,6 +1678,7 @@
       function upsertDriverRecord(drvData) {
         const cleanPhone = normalizePhone(drvData.phone);
         if (!cleanPhone) return null;
+        state.deletedPhones = (state.deletedPhones || []).filter((p) => normalizePhone(p) !== cleanPhone);
         const idx = state.drivers.findIndex((d) => normalizePhone(d.phone) === cleanPhone);
         const merged = makeDefaultDriverAccount({
           ...(idx >= 0 ? state.drivers[idx] : {}),
@@ -1425,18 +1688,22 @@
         });
         if (idx >= 0) state.drivers[idx] = merged;
         else state.drivers.push(merged);
-        state.currentDriverPhone = cleanPhone;
+        if (state.driverLoggedIn && normalizePhone(state.currentDriverPhone) === cleanPhone) {
+          state.currentDriverSelf = makeDefaultDriverAccount(merged);
+        }
         syncCurrentDriverToLegacyFields();
         return merged;
       }
 
       function ensureAppIconIntegrity() {
-        ["splashAppIcon", "drawerAppIcon"].forEach((imgId) => {
+        ["splashAppIcon", "drawerAppIcon", "notifAppIcon"].forEach((imgId) => {
           let img = $(imgId);
           if (!img) {
             const container = imgId === "splashAppIcon"
               ? document.querySelector(".splash-mark")
-              : document.querySelector(".logo-box");
+              : imgId === "drawerAppIcon"
+                ? document.querySelector(".logo-box")
+                : null;
             if (container) {
               img = document.createElement("img");
               img.id = imgId;
@@ -1461,6 +1728,26 @@
         el.style.display = "block";
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+      }
+
+      let activeNotifTargetPage = "";
+      function showAnimatedNotification(roleTag, title, body, targetPage) {
+        const banner = $("animatedNotifBanner");
+        if (!banner) return;
+        ensureAppIconIntegrity();
+        $("notifRoleTag").textContent = roleTag || "إشعار Demov";
+        $("notifTitleText").textContent = title;
+        $("notifBodyText").textContent = body;
+        activeNotifTargetPage = targetPage || "";
+
+        banner.classList.remove("show");
+        void banner.offsetWidth;
+        banner.classList.add("show");
+
+        clearTimeout(showAnimatedNotification._t);
+        showAnimatedNotification._t = setTimeout(() => {
+          banner.classList.remove("show");
+        }, 6200);
       }
 
       function updateNotificationButtonUI() {
@@ -1516,12 +1803,13 @@
         });
       }
 
-      function sendSystemNotification(eventKey, title, body, targetPage) {
+      function sendSystemNotification(eventKey, title, body, targetPage, roleLabel) {
         if (eventKey && notifiedEventIds.has(eventKey)) return;
         if (eventKey) notifiedEventIds.add(eventKey);
 
         playRingTone();
-        showToast(`${title}: ${body}`);
+        const tag = roleLabel || (targetPage === "admin" ? "إشعار للإدارة 🛡️" : targetPage === "staff" ? "إشعار للسائق 🚛" : "إشعار للزبون 🧭");
+        showAnimatedNotification(tag, title, body, targetPage);
 
         try {
           if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
@@ -1623,15 +1911,14 @@
         const drv = getCurrentDriver();
         return {
           updatedAt: state.updatedAt || Date.now(),
-          currentDriverPhone: normalizePhone(state.currentDriverPhone || drv.phone),
+          ratePerKm: {
+            Harbin: Number(state.ratePerKm.Harbin) || 70,
+            Fourgon: Number(state.ratePerKm.Fourgon) || 95,
+            Camion: Number(state.ratePerKm.Camion) || 150
+          },
+          deletedPhones: state.deletedPhones || [],
           drivers: state.drivers.map((d) => makeDefaultDriverAccount(d)),
-          staffOnline: drv.online,
-          driverApprovedByAdmin: drv.approvedByAdmin,
           trialModeEnabled: state.trialModeEnabled,
-          driverCompletedTrips: drv.completedTrips,
-          driverBalance: drv.balance,
-          lastChargedAmount: drv.lastChargedAmount,
-          approvedTopupsCount: drv.approvedTopupsCount,
           topupRequests: state.topupRequests,
           workersIdCardData: state.workersIdCardData,
           workersIdCardName: state.workersIdCardName,
@@ -1640,33 +1927,53 @@
           offers: state.offers,
           ads: state.ads,
           tripMessages: state.tripMessages,
+          adminMessages: state.adminMessages,
           staffProfile: makeDefaultDriverAccount(drv)
         };
       }
 
       function stripPrivate(p) {
         const pick = (o, keys) => { const c = { ...o }; keys.forEach((k) => delete c[k]); return c; };
-        p.drivers = p.drivers.map((d) => pick(d, PRIV_D));
-        p.staffProfile = pick(p.staffProfile, PRIV_D);
-        p.topupRequests = (p.topupRequests || []).map((r) => pick(r, ["receiptData"]));
-        delete p.workersIdCardData; delete p.workersIdCardName;
+        p.drivers = (p.drivers || []).map((d) => pick(d, PRIV_D));
+        p.staffProfile = pick(p.staffProfile || {}, PRIV_D);
+        p.topupRequests = (p.topupRequests || []).map((r) => pick(r, ["receiptData", "driverName"]));
+        delete p.workersIdCardData;
+        delete p.workersIdCardName;
         if (p.activeTrip) p.activeTrip = pick(p.activeTrip, ["workersIdCardData"]);
         return p;
       }
 
       let lastPrivSig = "";
       async function pushPrivate() {
-        const drv = getCurrentDriver();
+        const drv = state.driverLoggedIn ? getCurrentDriver() : null;
         const phone = normalizePhone(drv && drv.phone);
         const body = { drivers: [], topups: [], trips: {} };
-        if (phone && drv.passwordHash && (drv.idCardData || drv.selfieData)) {
-          body.drivers.push({ phone, hash: drv.passwordHash, idCardData: drv.idCardData, idCardName: drv.idCardName, selfieData: drv.selfieData, selfieName: drv.selfieName });
-          state.topupRequests.forEach((r) => { if (r.receiptData && normalizePhone(r.driverPhone) === phone) body.topups.push({ id: r.id, hash: drv.passwordHash, phone, receiptData: r.receiptData }); });
+        if (phone && drv.passwordHash) {
+          body.drivers.push({
+            phone,
+            hash: drv.passwordHash,
+            name: drv.name || "",
+            wilaya: drv.wilaya || "",
+            role: drv.role || "سائق مركبة",
+            idCardData: drv.idCardData || "",
+            idCardName: drv.idCardName || "",
+            selfieData: drv.selfieData || "",
+            selfieName: drv.selfieName || ""
+          });
+          state.topupRequests.forEach((r) => {
+            if (r.receiptData && normalizePhone(r.driverPhone) === phone) {
+              body.topups.push({ id: r.id, hash: drv.passwordHash, phone, driverName: drv.name || "", receiptData: r.receiptData });
+            }
+          });
         }
         const t = state.activeTrip;
         if (t && t.workersIdCardData) body.trips[t.id] = t.workersIdCardData;
         if (state.workersIdCardData && t) body.trips[t.id] = state.workersIdCardData;
-        const sig = JSON.stringify([body.drivers.map((x) => [x.phone, x.idCardData.length, x.selfieData.length]), body.topups.map((x) => [x.id, x.receiptData.length]), Object.keys(body.trips)]);
+        const sig = JSON.stringify([
+          body.drivers.map((x) => [x.phone, x.name, x.wilaya, (x.idCardData || "").length, (x.selfieData || "").length]),
+          body.topups.map((x) => [x.id, (x.receiptData || "").length]),
+          Object.keys(body.trips)
+        ]);
         if (sig === lastPrivSig || (!body.drivers.length && !body.topups.length && !Object.keys(body.trips).length)) return;
         try {
           const res = await fetch(WORKER_URL + "/private", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -1680,29 +1987,78 @@
           const res = await fetch(WORKER_URL + "/admin/private", { headers: { Authorization: "Bearer " + state.adminToken }, cache: "no-store" });
           if (!res.ok) return false;
           const p = await res.json();
+          const deletedSet = new Set((state.deletedPhones || []).map(normalizePhone));
           (p.drivers || []).forEach((x) => {
-            const d = state.drivers.find((y) => normalizePhone(y.phone) === normalizePhone(x.phone));
-            if (d) PRIV_D.forEach((k) => { if (x[k]) d[k] = x[k]; });
+            const ph = normalizePhone(x.phone);
+            if (!ph || deletedSet.has(ph)) return;
+            let d = state.drivers.find((y) => normalizePhone(y.phone) === ph);
+            if (!d) {
+              d = makeDefaultDriverAccount({ phone: ph });
+              state.drivers.push(d);
+            }
+            PRIV_D.forEach((k) => { if (x[k]) d[k] = x[k]; });
+            if (x.role) d.role = x[k];
           });
-          (p.topups || []).forEach((x) => { const r = state.topupRequests.find((y) => y.id === x.id); if (r) r.receiptData = x.receiptData; });
-          if (state.activeTrip && p.trips && p.trips[state.activeTrip.id]) state.activeTrip.workersIdCardData = p.trips[state.activeTrip.id];
+          (p.topups || []).forEach((x) => {
+            const r = state.topupRequests.find((y) => y.id === x.id);
+            if (r) {
+              if (x.receiptData) r.receiptData = x.receiptData;
+              if (x.driverName) r.driverName = x.driverName;
+            }
+          });
+          if (state.activeTrip && p.trips && p.trips[state.activeTrip.id]) {
+            state.activeTrip.workersIdCardData = p.trips[state.activeTrip.id];
+          }
           return true;
         } catch (_) { return false; }
+      }
+
+      function getLocalSafeSnapshot() {
+        return {
+          updatedAt: state.updatedAt || Date.now(),
+          ratePerKm: state.ratePerKm,
+          fare: state.fare,
+          vehicle: state.vehicle,
+          needWorkers: state.needWorkers,
+          workersCount: state.workersCount,
+          soundEnabled: state.soundEnabled,
+          driverLoggedIn: state.driverLoggedIn,
+          driverAuthTab: state.driverAuthTab,
+          currentDriverPhone: state.driverLoggedIn ? normalizePhone(state.currentDriverPhone) : "",
+          currentDriverSelf: state.driverLoggedIn && state.currentDriverSelf ? makeDefaultDriverAccount(state.currentDriverSelf) : null,
+          trialModeEnabled: state.trialModeEnabled,
+          deletedPhones: state.deletedPhones || [],
+          activeTrip: state.activeTrip,
+          tripsLog: state.tripsLog,
+          offers: state.offers,
+          ads: state.ads,
+          tripMessages: state.tripMessages,
+          adminMessages: state.adminMessages,
+          topupRequests: (state.topupRequests || []).map((r) => {
+            if (state.adminUnlocked || (state.driverLoggedIn && normalizePhone(r.driverPhone) === normalizePhone(state.currentDriverPhone))) {
+              return r;
+            }
+            const c = { ...r };
+            delete c.receiptData;
+            delete c.driverName;
+            return c;
+          }),
+          drivers: state.adminUnlocked
+            ? state.drivers.map((d) => makeDefaultDriverAccount(d))
+            : (state.driverLoggedIn && state.currentDriverSelf ? [makeDefaultDriverAccount(state.currentDriverSelf)] : [])
+        };
       }
 
       function saveLocal() {
         state.updatedAt = Date.now();
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            ...getServerPayload(),
-            fare: state.fare,
-            vehicle: state.vehicle,
-            needWorkers: state.needWorkers,
-            workersCount: state.workersCount,
-            soundEnabled: state.soundEnabled,
-            driverLoggedIn: state.driverLoggedIn,
-            driverAuthTab: state.driverAuthTab
-          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getLocalSafeSnapshot()));
+        } catch (_) {}
+      }
+
+      function writeLocalOnly() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getLocalSafeSnapshot()));
         } catch (_) {}
       }
 
@@ -1718,6 +2074,17 @@
       function applySnapshot(d, fromLocal) {
         if (!d || typeof d !== "object") return;
         if (typeof d.updatedAt === "number") state.updatedAt = d.updatedAt;
+        if (d.ratePerKm && typeof d.ratePerKm === "object") {
+          state.ratePerKm = {
+            Harbin: Number(d.ratePerKm.Harbin) || state.ratePerKm.Harbin || 70,
+            Fourgon: Number(d.ratePerKm.Fourgon) || state.ratePerKm.Fourgon || 95,
+            Camion: Number(d.ratePerKm.Camion) || state.ratePerKm.Camion || 150
+          };
+        }
+        if (Array.isArray(d.deletedPhones)) {
+          const s = new Set([...(state.deletedPhones || []), ...d.deletedPhones].map(normalizePhone));
+          state.deletedPhones = Array.from(s).filter(Boolean);
+        }
         if (typeof d.fare === "number") state.fare = d.fare;
         if (d.vehicle) state.vehicle = d.vehicle;
         if (typeof d.needWorkers === "boolean") state.needWorkers = d.needWorkers;
@@ -1727,17 +2094,30 @@
         if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
         if (fromLocal && typeof d.driverLoggedIn === "boolean") state.driverLoggedIn = d.driverLoggedIn;
         if (fromLocal && (d.driverAuthTab === "register" || d.driverAuthTab === "login")) state.driverAuthTab = d.driverAuthTab;
+        if (fromLocal && d.currentDriverSelf && typeof d.currentDriverSelf === "object") {
+          state.currentDriverSelf = makeDefaultDriverAccount(d.currentDriverSelf);
+        }
         if (typeof d.trialModeEnabled === "boolean") state.trialModeEnabled = d.trialModeEnabled;
         if (Array.isArray(d.topupRequests)) state.topupRequests = fromLocal ? d.topupRequests : mergeTopupLists(state.topupRequests, d.topupRequests);
         if ("activeTrip" in d) {
           const prev = state.activeTrip, inc = d.activeTrip || null;
-          if (prev && inc && prev.id === inc.id) { inc.clientDone = Boolean(inc.clientDone || prev.clientDone); inc.driverDone = Boolean(inc.driverDone || prev.driverDone); inc.feeDeducted = Boolean(inc.feeDeducted || prev.feeDeducted); if (!inc.workersIdCardData && prev.workersIdCardData) inc.workersIdCardData = prev.workersIdCardData; }
+          if (prev && inc && prev.id === inc.id) {
+            inc.clientDone = Boolean(inc.clientDone || prev.clientDone);
+            inc.driverDone = Boolean(inc.driverDone || prev.driverDone);
+            inc.feeDeducted = Boolean(inc.feeDeducted || prev.feeDeducted);
+            if (!inc.workersIdCardData && prev.workersIdCardData) inc.workersIdCardData = prev.workersIdCardData;
+          }
           state.activeTrip = inc;
         }
-        if (Array.isArray(d.tripsLog)) { const m = new Map(); state.tripsLog.concat(d.tripsLog).forEach((x) => x && x.id && m.set(x.id, x)); state.tripsLog = Array.from(m.values()).sort((a, b) => b.completedAt - a.completedAt).slice(0, 300); }
+        if (Array.isArray(d.tripsLog)) {
+          const m = new Map();
+          state.tripsLog.concat(d.tripsLog).forEach((x) => x && x.id && m.set(x.id, x));
+          state.tripsLog = Array.from(m.values()).sort((a, b) => b.completedAt - a.completedAt).slice(0, 300);
+        }
         if (Array.isArray(d.offers)) state.offers = d.offers;
         if (Array.isArray(d.ads)) state.ads = d.ads;
         if (Array.isArray(d.tripMessages)) state.tripMessages = d.tripMessages;
+        if (Array.isArray(d.adminMessages)) state.adminMessages = mergeAdminMessages(state.adminMessages, d.adminMessages);
 
         const loadedDrivers = [];
         if (Array.isArray(d.drivers)) {
@@ -1752,13 +2132,7 @@
           const existingIdx = loadedDrivers.findIndex((x) => normalizePhone(x.phone) === spPhone);
           const mergedSp = makeDefaultDriverAccount({
             ...(existingIdx >= 0 ? loadedDrivers[existingIdx] : {}),
-            ...d.staffProfile,
-            online: typeof d.staffOnline === "boolean" ? d.staffOnline : (d.staffProfile.online ?? true),
-            approvedByAdmin: typeof d.driverApprovedByAdmin === "boolean" ? d.driverApprovedByAdmin : (d.staffProfile.approvedByAdmin ?? false),
-            completedTrips: typeof d.driverCompletedTrips === "number" ? d.driverCompletedTrips : (d.staffProfile.completedTrips ?? 0),
-            balance: typeof d.driverBalance === "number" ? d.driverBalance : (d.staffProfile.balance ?? 0),
-            lastChargedAmount: typeof d.lastChargedAmount === "number" ? d.lastChargedAmount : (d.staffProfile.lastChargedAmount ?? 0),
-            approvedTopupsCount: typeof d.approvedTopupsCount === "number" ? d.approvedTopupsCount : (d.staffProfile.approvedTopupsCount ?? 0)
+            ...d.staffProfile
           });
           if (existingIdx >= 0) loadedDrivers[existingIdx] = mergedSp;
           else loadedDrivers.push(mergedSp);
@@ -1767,14 +2141,95 @@
         state.drivers = fromLocal ? loadedDrivers : mergeDriverLists(state.drivers, loadedDrivers);
         if (fromLocal && normalizePhone(d.currentDriverPhone)) {
           state.currentDriverPhone = normalizePhone(d.currentDriverPhone);
-        } else if (!normalizePhone(state.currentDriverPhone) && state.drivers.length > 0) {
-          state.currentDriverPhone = normalizePhone(state.drivers[0].phone);
+        }
+        if (state.driverLoggedIn && normalizePhone(state.currentDriverPhone)) {
+          const foundCur = state.drivers.find((x) => normalizePhone(x.phone) === normalizePhone(state.currentDriverPhone));
+          if (foundCur) {
+            if (state.currentDriverSelf) {
+              PRIV_D.forEach((k) => { if (!foundCur[k] && state.currentDriverSelf[k]) foundCur[k] = state.currentDriverSelf[k]; });
+            }
+            state.currentDriverSelf = makeDefaultDriverAccount(foundCur);
+          }
         }
         syncCurrentDriverToLegacyFields();
       }
 
-      function evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance) {
+      function evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen) {
         const t = state.activeTrip;
+
+        if (state.adminMessages.length > prevAdminMsgsLen) {
+          const lastAdm = state.adminMessages[state.adminMessages.length - 1];
+          if (lastAdm) {
+            if (state.adminUnlocked && lastAdm.fromAdmin === false) {
+              sendSystemNotification(
+                `adm_in_${lastAdm.id}`,
+                `💬 رسالة جديدة للإدارة من ${lastAdm.partyLabel || lastAdm.partyPhone}`,
+                lastAdm.text,
+                "admin",
+                "إشعار للإدارة 🛡️"
+              );
+            } else if (!state.adminUnlocked && lastAdm.fromAdmin === true) {
+              const drv = state.driverLoggedIn ? getCurrentDriver() : null;
+              const myDrvPhone = normalizePhone(drv && drv.phone);
+              const myCliPhone = getClientThreadPhone();
+              const pKey = normalizePhone(lastAdm.partyPhone);
+              if (state.driverLoggedIn && myDrvPhone && pKey === myDrvPhone) {
+                sendSystemNotification(
+                  `adm_reply_drv_${lastAdm.id}`,
+                  "💬 رد من الإدارة على حسابك",
+                  lastAdm.text,
+                  "staff",
+                  isWorkerRole(drv) ? "إشعار للعامل 🧑‍🔧" : "إشعار للسائق 🚛"
+                );
+              } else if (myCliPhone && pKey === myCliPhone) {
+                sendSystemNotification(
+                  `adm_reply_cli_${lastAdm.id}`,
+                  "💬 رد من الإدارة على طلبك",
+                  lastAdm.text,
+                  "ride",
+                  "إشعار للزبون 🧭"
+                );
+              }
+            }
+          }
+        }
+
+        if (state.adminUnlocked) {
+          if (state.drivers.length > prevDriversCount) {
+            const newest = state.drivers[state.drivers.length - 1];
+            if (newest) {
+              sendSystemNotification(
+                `admin_new_drv_${newest.phone}`,
+                "🆕 تسجيل جديد بانتظار المراجعة",
+                `${newest.name || newest.phone} (${newest.wilaya || "غير محددة"}) — ${newest.role}`,
+                "admin",
+                "إشعار للإدارة 🛡️"
+              );
+            }
+          }
+          const curPendingTopups = state.topupRequests.filter((r) => r.status === "pending");
+          if (curPendingTopups.length > prevPendingTopupsCount) {
+            const latestTopup = curPendingTopups[0];
+            if (latestTopup) {
+              sendSystemNotification(
+                `admin_topup_${latestTopup.id}`,
+                "💳 طلب شحن رصيد جديد",
+                `${latestTopup.driverName || latestTopup.driverPhone} طلب شحن ${latestTopup.amount} دج`,
+                "admin",
+                "إشعار للإدارة 🛡️"
+              );
+            }
+          }
+          if (t && t.status === "bidding" && (!prevTrip || prevTrip.id !== t.id)) {
+            sendSystemNotification(
+              `admin_trip_${t.id}`,
+              "📦 طلب رحلة جديد على المنصة",
+              `${t.pickup} ← ${t.dropoff} (${t.fare} دج)`,
+              "admin",
+              "إشعار للإدارة 🛡️"
+            );
+          }
+        }
 
         if (state.driverLoggedIn && canDriverReceiveOrders() && t && t.status === "bidding") {
           if (!prevTrip || prevTrip.id !== t.id) {
@@ -1782,14 +2237,16 @@
               `trip_new_${t.id}`,
               "🚛 طلب ترحيل جديد على Demov",
               `${t.pickup} ← ${t.dropoff} | المركبة: ${t.vehicle} | السعر: ${t.fare} دج`,
-              "staff"
+              "staff",
+              "إشعار للسائق 🚛"
             );
           } else if (prevTrip.id === t.id && prevTrip.fare !== t.fare) {
             sendSystemNotification(
               `trip_fare_${t.id}_${t.fare}`,
               "💰 الزبون عدّل سعر الطلب",
               `السعر الجديد: ${t.fare} دج (${t.pickup} ← ${t.dropoff})`,
-              "staff"
+              "staff",
+              "إشعار للسائق 🚛"
             );
           }
         }
@@ -1801,7 +2258,8 @@
               `offer_${latestOffer.id}`,
               "📩 عرض سعر جديد من سائق",
               `${latestOffer.providerName}: ${latestOffer.price} دج`,
-              "ride"
+              "ride",
+              "إشعار للزبون 🧭"
             );
           }
         }
@@ -1812,14 +2270,16 @@
               `accepted_driver_${t.id}`,
               "✅ تم تأكيد قبول الرحلة",
               `الزبون: ${t.clientName} (${t.clientPhone}) — تواصل للتفاهم ثم اضغط بدء الرحلة`,
-              "staff"
+              "staff",
+              "إشعار للسائق 🚛"
             );
           } else if (isCurrentUserClientOfTrip(t)) {
             sendSystemNotification(
               `accepted_client_${t.id}`,
               "✅ تم قبول طلبك من سائق",
               `السائق ${t.providerName} قبل طلبك بسعر ${t.acceptedPrice} دج`,
-              "ride"
+              "ride",
+              "إشعار للزبون 🧭"
             );
           }
         }
@@ -1830,7 +2290,8 @@
               `started_client_${t.id}`,
               "🚀 بدأت رحلتك الآن",
               `السائق ${t.providerName} انطلق في الرحلة بعد التفاهم`,
-              "ride"
+              "ride",
+              "إشعار للزبون 🧭"
             );
           }
         }
@@ -1844,14 +2305,16 @@
                 `msg_${lastMsg.time}`,
                 "💬 رسالة جديدة من الزبون",
                 lastMsg.text,
-                "staff"
+                "staff",
+                "إشعار للسائق 🚛"
               );
             } else if (!isDriverViewing && lastMsg.sender === "driver") {
               sendSystemNotification(
                 `msg_${lastMsg.time}`,
                 "💬 رسالة جديدة من السائق",
                 lastMsg.text,
-                "ride"
+                "ride",
+                "إشعار للزبون 🧭"
               );
             }
           }
@@ -1863,29 +2326,39 @@
             `balance_${curDrv.balance}_${curDrv.approvedTopupsCount}`,
             "💳 تم شحن رصيد النقاط",
             `رصيدك الحالي أصبح ${curDrv.balance} دج`,
-            "staff"
+            "staff",
+            "إشعار للسائق 🚛"
           );
+        }
+        if (state.driverLoggedIn && curDrv.docsStatus !== prevDocsStatus) {
+          if (curDrv.docsStatus === "approved") {
+            sendSystemNotification(
+              `docs_ok_${curDrv.phone}_${curDrv.modifiedAt}`,
+              "✅ تم قبول وثائقك من الإدارة",
+              "تم التحقق من بطاقة التعريف وصورة السيلفي بنجاح",
+              "staff",
+              "إشعار للسائق 🚛"
+            );
+          } else if (curDrv.docsStatus === "rejected") {
+            sendSystemNotification(
+              `docs_rej_${curDrv.phone}_${curDrv.modifiedAt}`,
+              "❌ تم رفض وثائقك — أعد التحميل",
+              "يرجى إعادة تحميل صورة واضحة لبطاقة التعريف والسيلفي",
+              "staff",
+              "إشعار للسائق 🚛"
+            );
+          }
         }
       }
 
       function setCloudBadge(text, color) {
         const badge = $("cloudSyncBadge");
-        if (badge) { const bad = String(text).includes("⚠"); badge.textContent = bad ? text : ""; badge.style.color = color; badge.style.display = bad ? "inline" : "none"; }
-      }
-
-      function writeLocalOnly() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            ...getServerPayload(),
-            fare: state.fare,
-            vehicle: state.vehicle,
-            needWorkers: state.needWorkers,
-            workersCount: state.workersCount,
-            soundEnabled: state.soundEnabled,
-            driverLoggedIn: state.driverLoggedIn,
-            driverAuthTab: state.driverAuthTab
-          }));
-        } catch (_) {}
+        if (badge) {
+          const bad = String(text).includes("⚠");
+          badge.textContent = bad ? text : "";
+          badge.style.color = color;
+          badge.style.display = bad ? "inline" : "none";
+        }
       }
 
       let pushInFlight = false;
@@ -1954,33 +2427,43 @@
           const data = await res.json();
           const remoteState = data.state || (data.data && data.data.state) || null;
           if (remoteState && typeof remoteState.updatedAt === "number") {
-            if (remoteState.updatedAt > (state.updatedAt || 0)) {
-              const prevTrip = state.activeTrip ? { ...state.activeTrip } : null;
-              const prevOffersLen = state.offers.length;
-              const prevMsgsLen = state.tripMessages.length;
-              const prevBalance = getCurrentDriver().balance;
+            const prevTrip = state.activeTrip ? { ...state.activeTrip } : null;
+            const prevOffersLen = state.offers.length;
+            const prevMsgsLen = state.tripMessages.length;
+            const prevAdminMsgsLen = state.adminMessages.length;
+            const prevBalance = getCurrentDriver().balance;
+            const prevDocsStatus = getCurrentDriver().docsStatus;
+            const prevDriversCount = state.drivers.length;
+            const prevPendingTopupsCount = state.topupRequests.filter((r) => r.status === "pending").length;
 
+            if (remoteState.updatedAt > (state.updatedAt || 0)) {
               applySnapshot(remoteState, false);
+              if (state.adminUnlocked) await loadPrivateForAdmin();
               writeLocalOnly();
-              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance);
+              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen);
               if (hasLocalOnly(remoteState)) await pushStateToCloud("merge_to_cloud");
             } else {
               const changed = mergeRemoteRecords(remoteState);
+              if (state.adminUnlocked) await loadPrivateForAdmin();
               if (changed) writeLocalOnly();
+              evaluateIncomingNotifications(prevTrip, prevOffersLen, prevMsgsLen, prevBalance, prevDriversCount, prevPendingTopupsCount, prevDocsStatus, prevAdminMsgsLen);
               if ((state.updatedAt || 0) > remoteState.updatedAt || hasLocalOnly(remoteState)) {
                 await pushStateToCloud("local_to_cloud");
               }
             }
           } else {
             if (Array.isArray(data.ads) && data.ads.length && !state.ads.length) state.ads = data.ads;
-            if (state.drivers.length || state.topupRequests.length || state.activeTrip) await pushStateToCloud("first_upload");
+            if (state.drivers.length || state.topupRequests.length || state.activeTrip || state.adminMessages.length) await pushStateToCloud("first_upload");
           }
           if (!pushInFlight) setCloudBadge("• مرتبط بالخادم ✓", "var(--green)");
 
           ensureAppIconIntegrity();
+          updateFareCalculation(false);
           renderTripStages();
           renderAds();
           renderDriverScreen();
+          renderClientAdminMessages();
+          renderStaffAdminMessages();
           if (state.adminUnlocked) renderAdminPanel();
         } catch (_) {
           setCloudBadge("• ⚠ لا يوجد اتصال بالخادم", "var(--red)");
@@ -1996,7 +2479,7 @@
 
       function populateWilayas() {
         const names = Object.keys(WILAYAS_COORDS);
-        ["pickupWilayaSelect", "dropoffWilayaSelect"].forEach((id) => {
+        ["pickupWilayaSelect", "dropoffWilayaSelect", "driverRegWilaya"].forEach((id) => {
           const sel = $(id);
           if (!sel) return;
           names.forEach((w) => {
@@ -2029,7 +2512,7 @@
       }
 
       function updateFareCalculation(autoSetFare) {
-        const rate = RATE_PER_KM[state.vehicle] || 70;
+        const rate = Number(state.ratePerKm[state.vehicle]) || 70;
         const base = BASE_FARE[state.vehicle] || 3000;
         const workersCost = state.needWorkers ? state.workersCount * WORKER_UNIT_PRICE : 0;
         const transportCost = state.distanceKm > 0 ? Math.round((base + state.distanceKm * rate) / 100) * 100 : 3500;
@@ -2042,14 +2525,14 @@
           : "--";
 
         $("fareBreakdownHint").textContent = workersCost > 0
-          ? `النقل ${transportCost} دج + عمال التوضيب ${workersCost} دج`
+          ? `النقل (${rate} دج/كم): ${transportCost} دج + عمال ${workersCost} دج`
           : `المقترح المعمول به (${rate} دج/كم): ${totalSuggested} دج`;
 
         if (autoSetFare) {
           state.fare = totalSuggested;
           $("fareDisplay").textContent = state.fare;
         }
-        saveLocal();
+        writeLocalOnly();
       }
 
       async function drawRealRoadRoute(autoSetFare) {
@@ -2234,7 +2717,8 @@
         $("bottomSheet").classList.remove("collapsed");
         setDrawer(false);
 
-        if (pageKey === "staff") renderDriverScreen();
+        if (pageKey === "ride") renderClientAdminMessages();
+        if (pageKey === "staff") { renderDriverScreen(); renderStaffAdminMessages(); }
         if (pageKey === "admin" && state.adminUnlocked) renderAdminPanel();
       }
 
@@ -2311,6 +2795,108 @@
         return false;
       }
 
+      function getClientThreadPhone() {
+        const typed = normalizePhone($("clientPhoneInput") && $("clientPhoneInput").value);
+        if (typed) return typed;
+        if (state.activeTrip && normalizePhone(state.activeTrip.clientPhone)) {
+          return normalizePhone(state.activeTrip.clientPhone);
+        }
+        return "client_guest";
+      }
+
+      function sendPartyToAdminMessage(partyType, partyPhone, partyLabel, text) {
+        const cleanText = String(text || "").trim();
+        if (!cleanText) return;
+        const cleanPhone = normalizePhone(partyPhone) || (partyType === "client" ? "client_guest" : "staff_unknown");
+        state.adminMessages.push({
+          id: "adm_msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          partyType,
+          partyPhone: cleanPhone,
+          partyLabel: partyLabel || cleanPhone,
+          fromAdmin: false,
+          text: cleanText,
+          time: Date.now()
+        });
+        state.adminMessages = state.adminMessages.slice(-300);
+        persistAndSync("admin_chat_message");
+        playRingTone();
+        renderClientAdminMessages();
+        renderStaffAdminMessages();
+        if (state.adminUnlocked) renderAdminPanel();
+        showToast("تم إرسال رسالتك إلى الإدارة");
+      }
+
+      window.__adminReplyParty = function (partyType, partyPhone, partyLabel) {
+        const key = (partyType + "_" + normalizePhone(partyPhone)).replace(/[^0-9a-zA-Z_]/g, "");
+        const inp = $("admReplyInp_" + key);
+        if (!inp) return;
+        const txt = inp.value.trim();
+        if (!txt) return;
+        state.adminMessages.push({
+          id: "adm_rep_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          partyType,
+          partyPhone: normalizePhone(partyPhone),
+          partyLabel: partyLabel || partyPhone,
+          fromAdmin: true,
+          text: txt,
+          time: Date.now()
+        });
+        state.adminMessages = state.adminMessages.slice(-300);
+        inp.value = "";
+        persistAndSync("admin_reply_message");
+        playRingTone();
+        renderAdminPanel();
+        renderClientAdminMessages();
+        renderStaffAdminMessages();
+        showToast("تم إرسال الرد");
+      };
+
+      function renderClientAdminMessages() {
+        const box = $("clientAdminChatStream");
+        if (!box) return;
+        const cPhone = getClientThreadPhone();
+        const msgs = state.adminMessages.filter((m) => m.partyType === "client" && normalizePhone(m.partyPhone) === cPhone);
+        if (!msgs.length) {
+          box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:11px;">تواصل مباشرة مع الإدارة هنا</div>`;
+          return;
+        }
+        box.innerHTML = msgs.map((m) => `
+          <div class="${m.fromAdmin ? "bubble-admin" : "bubble-party"}">
+            <div style="font-size:10px;opacity:0.88;font-weight:800;">${m.fromAdmin ? "الإدارة 🛡️" : "الزبون"}</div>
+            <div>${escHtml(m.text)}</div>
+          </div>
+        `).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderStaffAdminMessages() {
+        const box = $("staffAdminChatStream");
+        const titleEl = $("staffAdminChatTitle");
+        if (!box) return;
+        const drv = getCurrentDriver();
+        const worker = isWorkerRole(drv);
+        if (titleEl) {
+          titleEl.textContent = worker ? "💬 محادثة العامل مع الإدارة" : "💬 محادثة السائق مع الإدارة";
+        }
+        const dPhone = normalizePhone(drv && drv.phone);
+        if (!dPhone) {
+          box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:11px;">سجل الدخول لعرض رسائلك مع الإدارة</div>`;
+          return;
+        }
+        const msgs = state.adminMessages.filter((m) => normalizePhone(m.partyPhone) === dPhone);
+        if (!msgs.length) {
+          box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:11px;">تواصل مباشرة مع الإدارة هنا</div>`;
+          return;
+        }
+        box.innerHTML = msgs.map((m) => `
+          <div class="${m.fromAdmin ? "bubble-admin" : "bubble-party"}">
+            <div style="font-size:10px;opacity:0.88;font-weight:800;">${m.fromAdmin ? "الإدارة 🛡️" : (worker ? "العامل" : "السائق")}</div>
+            <div>${escHtml(m.text)}</div>
+          </div>
+        `).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
       function renderTripStages() {
         $("stageSetup").style.display = "none";
         $("stageBidding").style.display = "none";
@@ -2341,7 +2927,8 @@
               `client_notif_${state.activeTrip.id}_${state.activeTrip.status}`,
               "🔔 إشعار Demov",
               state.activeTrip.clientNotification.message,
-              "ride"
+              "ride",
+              "إشعار للزبون 🧭"
             );
             state.activeTrip.clientNotification.seen = true;
             saveLocal();
@@ -2355,7 +2942,7 @@
           $("sheetTitle").textContent = isStarted ? "الرحلة قيد التنفيذ" : "تم قبول الطلب — تواصل للتفاهم";
           $("activePriceLabel").textContent = `${state.activeTrip.acceptedPrice} دج`;
           $("activeProviderLabel").textContent = `السائق: ${state.activeTrip.providerName}`;
-          const dPhone = state.activeTrip.providerPhone || getCurrentDriver().phone || "غير متوفر";
+          const dPhone = state.activeTrip.providerPhone || "غير متوفر";
           $("activeDriverPhoneBox").textContent = `📞 هاتف السائق: ${dPhone}`;
           $("btnCallDriverLink").href = dPhone !== "غير متوفر" ? `tel:${dPhone}` : "#";
           $("activeRouteLabel").textContent = `${state.activeTrip.pickup} ← ${state.activeTrip.dropoff}`;
@@ -2466,8 +3053,9 @@
         sendSystemNotification(
           `local_accept_${state.activeTrip.id}`,
           "✅ تم قبول الطلب",
-          `السائق ${providerName} • السعر ${price} دج — الخصم يتم عند بدء الرحلة بعد التفاهم`,
-          state.driverLoggedIn ? "staff" : "ride"
+          `السائق ${providerName} • السعر ${price} دج`,
+          state.driverLoggedIn ? "staff" : "ride",
+          state.driverLoggedIn ? "إشعار للسائق 🚛" : "إشعار للزبون 🧭"
         );
         renderTripStages();
         renderDriverScreen();
@@ -2499,7 +3087,8 @@
           `local_start_${state.activeTrip.id}`,
           "🚀 بدأت الرحلة",
           `سيتم خصم ${tripPointsCost} دج بعد تأكيد الطرفين لوصول الرحلة`,
-          "staff"
+          "staff",
+          "إشعار للسائق 🚛"
         );
         renderTripStages();
         renderDriverScreen();
@@ -2516,7 +3105,7 @@
           <div class="offer-card">
             <div class="offer-head">
               <div>
-                <div style="font-weight:900;font-size:13px;">${o.providerName}</div>
+                <div style="font-weight:900;font-size:13px;">${escHtml(o.providerName)}</div>
                 <div style="font-size:11px;color:var(--green);font-weight:700;">عرض السائق</div>
               </div>
               <div class="offer-price">${o.price} دج</div>
@@ -2561,20 +3150,27 @@
         const t = state.activeTrip;
         if (!t) return;
         const dPhone = normalizePhone(t.assignedDriverPhone);
-        const drv = state.drivers.find((d) => normalizePhone(d.phone) === dPhone);
+        const drv = state.drivers.find((d) => normalizePhone(d.phone) === dPhone)
+          || (state.currentDriverSelf && normalizePhone(state.currentDriverSelf.phone) === dPhone ? state.currentDriverSelf : null);
         let fee = 0;
         if (drv && !t.feeDeducted) {
           fee = getPerTripDeduction(drv);
-          const prevPhone = state.currentDriverPhone;
           drv.balance = Math.max(0, drv.balance - fee);
           drv.completedTrips += 1;
           upsertDriverRecord(drv);
-          state.currentDriverPhone = prevPhone;
-          syncCurrentDriverToLegacyFields();
           t.feeDeducted = true;
         }
         if (!state.tripsLog.some((x) => x.id === t.id)) {
-          state.tripsLog.unshift({ id: t.id, driverPhone: dPhone, clientPhone: normalizePhone(t.clientPhone), price: t.acceptedPrice, fee, pickup: t.pickup, dropoff: t.dropoff, completedAt: Date.now() });
+          state.tripsLog.unshift({
+            id: t.id,
+            driverPhone: dPhone,
+            clientPhone: normalizePhone(t.clientPhone),
+            price: t.acceptedPrice,
+            fee,
+            pickup: t.pickup,
+            dropoff: t.dropoff,
+            completedAt: Date.now()
+          });
           state.tripsLog = state.tripsLog.slice(0, 300);
         }
         clearInterval(state.timerId);
@@ -2614,7 +3210,7 @@
           box.innerHTML = state.tripMessages.map((m) => `
             <div class="${m.sender === "driver" ? "bubble-driver" : "bubble-client"}">
               <div style="font-size:10px;opacity:0.85;font-weight:800;">${m.sender === "driver" ? "السائق" : "الزبون"}</div>
-              <div>${m.text}</div>
+              <div>${escHtml(m.text)}</div>
             </div>
           `).join("");
           box.scrollTop = box.scrollHeight;
@@ -2654,11 +3250,11 @@
         }
         box.innerHTML = state.ads.map((ad) => `
           <div class="list-card">
-            <div style="font-weight:900;font-size:13px;color:var(--primary-dark);">📍 ${ad.from} ← ${ad.to}</div>
-            <div style="margin:4px 0;">${ad.note}</div>
-            <div style="font-size:11px;color:var(--muted);">الناشر: ${ad.author} • ${ad.phone}</div>
+            <div style="font-weight:900;font-size:13px;color:var(--primary-dark);">📍 ${escHtml(ad.from)} ← ${escHtml(ad.to)}</div>
+            <div style="margin:4px 0;">${escHtml(ad.note)}</div>
+            <div style="font-size:11px;color:var(--muted);">الناشر: ${escHtml(ad.author)} • ${escHtml(ad.phone)}</div>
             <div style="margin-top:8px;">
-              ${(ad.comments || []).map((c) => `<div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:6px 8px;margin-bottom:5px;font-size:11px;"><strong>${c.name}:</strong> ${c.text}</div>`).join("")}
+              ${(ad.comments || []).map((c) => `<div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:6px 8px;margin-bottom:5px;font-size:11px;"><strong>${escHtml(c.name)}:</strong> ${escHtml(c.text)}</div>`).join("")}
               <div style="display:flex;gap:6px;margin-top:4px;">
                 <input type="text" id="cmt_${ad.id}" placeholder="اكتب عرضك أو تعليقك..." style="margin:0;flex:1;padding:7px 9px;font-size:12px;" />
                 <button type="button" class="btn btn-blue" style="padding:7px 11px;font-size:11px;" onclick="window.__demovAddComment('${ad.id}')">تعليق</button>
@@ -2675,7 +3271,8 @@
         if (!txt) return;
         const ad = state.ads.find((x) => x.id === adId);
         if (!ad) return;
-        ad.comments.push({ name: getCurrentDriver().name || "عضو Demov", text: txt });
+        const commenterName = state.driverLoggedIn ? (getCurrentDriver().name || "سائق Demov") : "عضو Demov";
+        ad.comments.push({ name: commenterName, text: txt });
         inp.value = "";
         persistAndSync("ad_comment");
         playRingTone();
@@ -2689,7 +3286,7 @@
         $("tabDriverLogin").classList.toggle("active", state.driverAuthTab === "login");
         $("driverRegisterForm").style.display = state.driverAuthTab === "register" ? "block" : "none";
         $("driverLoginForm").style.display = state.driverAuthTab === "login" ? "block" : "none";
-        saveLocal();
+        writeLocalOnly();
       }
 
       function updateRegRoleUI() {
@@ -2699,20 +3296,29 @@
         if ($("driverRegHint")) {
           $("driverRegHint").style.display = worker ? "block" : "none";
         }
-        if ($("driverRegName")) $("driverRegName").placeholder = worker ? "الاسم (اختياري)" : "الاسم الكامل للسائق *";
-        if ($("driverRegIdTitle")) $("driverRegIdTitle").textContent = worker ? "🪪 بطاقة التعريف الوطنية (إلزامي) *" : "🪪 بطاقة التعريف الوطنية الخاصة بالسائق";
-        if ($("driverRegSelfieTitle")) $("driverRegSelfieTitle").textContent = worker ? "🤳 صورة سيلفي لوجهك (إلزامي) *" : "🤳 صورة سيلفي لوجهك";
+        if ($("driverRegName")) $("driverRegName").placeholder = "الاسم واللقب الكامل *";
+        if ($("driverRegIdTitle")) $("driverRegIdTitle").textContent = worker ? "🪪 بطاقة التعريف الوطنية (إلزامي — تظهر للإدارة فقط) *" : "🪪 بطاقة التعريف الوطنية (تظهر للإدارة فقط)";
+        if ($("driverRegSelfieTitle")) $("driverRegSelfieTitle").textContent = worker ? "🤳 صورة سيلفي لوجهك (إلزامي — تظهر للإدارة فقط) *" : "🤳 صورة سيلفي لوجهك (تظهر للإدارة فقط)";
       }
 
       async function handleDriverRegister() {
         const name = $("driverRegName").value.trim();
         const phone = normalizePhone($("driverRegPhone").value);
+        const wilaya = $("driverRegWilaya").value.trim();
         const pass = $("driverRegPass").value.trim();
         const role = $("driverRegRole").value;
         const worker = role === WORKER_ROLE;
 
+        if (!name) {
+          showToast("أدخل الاسم واللقب الكامل");
+          return;
+        }
         if (!phone || !pass) {
           showToast("أدخل رقم الهاتف وكلمة السر لإنشاء الحساب");
+          return;
+        }
+        if (!wilaya) {
+          showToast("اختر الولاية");
           return;
         }
         if (worker && !state.regDraft.idData) {
@@ -2733,15 +3339,20 @@
         }
 
         const secretHash = await hashSecret(pass);
+        state.currentDriverPhone = phone;
+        state.driverLoggedIn = true;
+
         const created = upsertDriverRecord({
-          name: name || (worker ? `عامل ${phone}` : `سائق ${phone}`),
+          name,
           phone,
+          wilaya,
           passwordHash: secretHash,
           role,
           idCardData: state.regDraft.idData,
           idCardName: state.regDraft.idName,
           selfieData: state.regDraft.selfieData,
           selfieName: state.regDraft.selfieName,
+          docsStatus: "pending",
           online: true,
           approvedByAdmin: false,
           wasApproved: false,
@@ -2755,11 +3366,11 @@
 
         state.regDraft = { idData: "", idName: "", selfieData: "", selfieName: "" };
         ["driverRegPass", "driverIdCardInput", "driverSelfieInput"].forEach((id) => { if ($(id)) $(id).value = ""; });
-        state.driverLoggedIn = true;
         persistAndSync("driver_register");
         renderDriverScreen();
+        renderStaffAdminMessages();
         if (state.adminUnlocked) renderAdminPanel();
-        showToast(`تم إنشاء الحساب (${created.name}) — بانتظار موافقة الإدارة`);
+        showToast(`تم إنشاء الحساب (${created.name}) — بياناتك سرية وتظهر للإدارة فقط`);
       }
 
       async function handleDriverLogin() {
@@ -2771,37 +3382,56 @@
           return;
         }
 
-        const found = state.drivers.find((d) => normalizePhone(d.phone) === phone);
-        if (!found) {
-          showToast("هذا الرقم غير مسجل بعد — اختر تسجيل سائق جديد أولاً");
-          return;
+        const secretHash = await hashSecret(pass);
+        let loginResp = null;
+        try {
+          const lr = await fetch(WORKER_URL + "/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone, hash: secretHash })
+          });
+          loginResp = await lr.json();
+          if (!loginResp.ok) {
+            showToast("رقم الهاتف أو كلمة السر غير صحيحة");
+            return;
+          }
+        } catch (_) {
+          const localMatch = state.drivers.find((d) => normalizePhone(d.phone) === phone && d.passwordHash === secretHash);
+          if (!localMatch) {
+            showToast("تعذر الاتصال بالخادم للتحقق");
+            return;
+          }
         }
 
-        const secretHash = await hashSecret(pass);
-        try {
-          const lr = await fetch(WORKER_URL + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone, hash: secretHash }) });
-          const lj = await lr.json();
-          if (!lj.ok) { showToast("كلمة السر الخاصة بهذا السائق غير صحيحة"); return; }
-        } catch (_) { showToast("تعذر الاتصال بالخادم للتحقق"); return; }
+        const found = state.drivers.find((d) => normalizePhone(d.phone) === phone) || makeDefaultDriverAccount({ phone });
         found.passwordHash = secretHash;
+        if (loginResp && loginResp.driver) {
+          PRIV_D.forEach((k) => { if (loginResp.driver[k]) found[k] = loginResp.driver[k]; });
+          if (loginResp.driver.role) found.role = loginResp.driver.role;
+        }
 
         await requestNotificationPermission(true);
 
-        state.currentDriverPhone = normalizePhone(found.phone);
-        syncCurrentDriverToLegacyFields();
-        $("driverLoginPass").value = "";
+        state.currentDriverPhone = phone;
         state.driverLoggedIn = true;
+        upsertDriverRecord(found);
+        $("driverLoginPass").value = "";
         persistAndSync("driver_login");
         renderDriverScreen();
+        renderStaffAdminMessages();
         if (state.adminUnlocked) renderAdminPanel();
-        showToast(`مرحباً ${found.name} — تم الدخول إلى حسابك`);
+        showToast(`مرحباً ${found.name || phone} — تم الدخول إلى حسابك`);
       }
 
       function handleDriverLogout() {
         state.driverLoggedIn = false;
+        state.currentDriverPhone = "";
+        state.currentDriverSelf = null;
+        $("staffAdminChatBox").classList.remove("open");
         saveLocal();
         renderDriverScreen();
-        showToast("تم تسجيل الخروج من حساب السائق");
+        renderStaffAdminMessages();
+        showToast("تم تسجيل الخروج من الحساب");
       }
 
       function toggleStaffOnline() {
@@ -2922,14 +3552,28 @@
         authBody.style.display = "block";
 
         const permBadge = $("driverAdminPermBadge");
+        const docsBadge = $("driverDocsStatusBadge");
         const worker = isWorkerRole(drv);
-        $("loggedDriverInfo").textContent = `${worker ? "🧑‍🔧" : "🚛"} ${drv.name} • ${drv.phone}`;
+        $("loggedDriverInfo").textContent = `${worker ? "🧑‍🔧" : "🚛"} ${drv.name || "عضو Demov"} • ${drv.phone}`;
+        $("loggedDriverWilaya").textContent = drv.wilaya ? `📍 الولاية: ${drv.wilaya}` : "";
         permBadge.textContent = drv.approvedByAdmin
           ? "الإدارة: مفعّل للعمل ✅"
           : (drv.wasApproved ? "الإدارة: موقوف عن العمل ⛔" : "الإدارة: قيد المراجعة ⏳");
         permBadge.style.color = drv.approvedByAdmin ? "var(--green)" : (drv.wasApproved ? "var(--red)" : "var(--amber)");
 
-        // نسبة الشركة لا تظهر للسائق إلا بعد قبول حسابه من الإدارة (ولا تظهر للعامل أبداً)
+        if (docsBadge) {
+          if (drv.docsStatus === "approved") {
+            docsBadge.textContent = "الملفات والصور: مقبولة من الإدارة ✅";
+            docsBadge.style.color = "var(--green)";
+          } else if (drv.docsStatus === "rejected") {
+            docsBadge.textContent = "الملفات والصور: مرفوضة — يرجى إعادة تحميل صور واضحة ❌";
+            docsBadge.style.color = "var(--red)";
+          } else {
+            docsBadge.textContent = "الملفات والصور: بانتظار مراجعة الإدارة ⏳";
+            docsBadge.style.color = "var(--muted)";
+          }
+        }
+
         const showFee = drv.approvedByAdmin && !worker;
         if ($("driverFeeNotice")) $("driverFeeNotice").style.display = showFee ? "" : "none";
         if ($("driverPerTripDeductionInfo")) $("driverPerTripDeductionInfo").style.display = showFee ? "" : "none";
@@ -2939,7 +3583,7 @@
         if ($("driverWorkerNote")) {
           $("driverWorkerNote").style.display = worker ? "block" : "none";
           $("driverWorkerNote").textContent = drv.approvedByAdmin
-            ? "✅ تم قبول حسابك كعامل. ستتواصل معك الإدارة أو الزبائن على رقم هاتفك."
+            ? "✅ تم قبول حسابك كعامل. بياناتك محفوظة لدى الإدارة فقط."
             : "⏳ حسابك قيد المراجعة من الإدارة. سيتم تفعيله بعد التحقق من بطاقتك وصورتك.";
         }
         if (worker) {
@@ -2947,6 +3591,7 @@
           $("btnStaffOnline").className = drv.online ? "btn btn-green" : "btn btn-soft";
           $("driverAcceptedControlCard").style.display = "none";
           $("driverTripChatBox").classList.remove("open");
+          renderStaffAdminMessages();
           return;
         }
 
@@ -2959,7 +3604,7 @@
         const perTrip = getPerTripDeduction(drv);
         if (showFee) {
           $("driverPerTripDeductionInfo").textContent =
-            `الخصم عند بداية الرحلة وبعد التفاهم: ${perTrip} دج / رحلة`;
+            `الخصم عند إتمام الرحلة وبعد التفاهم: ${perTrip} دج / رحلة`;
         }
 
         const hist = $("driverTopupHistory");
@@ -2973,7 +3618,7 @@
           const cancelBtn = r.status === "pending"
             ? `<button type="button" class="btn btn-red" style="padding:3px 8px;font-size:10px;" onclick="window.__cancelTopupRequest('${r.id}')">إلغاء</button>`
             : "";
-          const receiptBadge = r.receiptName ? ` • وصل: ${r.receiptName}` : "";
+          const receiptBadge = r.receiptName ? ` • وصل: ${escHtml(r.receiptName)}` : "";
           return `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:#166534;margin-top:5px;background:#ffffff;padding:6px 8px;border-radius:8px;border:1px solid #bbf7d0;">
               <span>• ${r.amount} دج${r.bonus ? ` (+${r.bonus} دج مكافأة)` : ""}${receiptBadge} — <strong>${statusLabel}</strong></span>
@@ -2981,6 +3626,8 @@
             </div>
           `;
         }).join("");
+
+        renderStaffAdminMessages();
 
         const box = $("staffIncomingBox");
         const chatBox = $("driverTripChatBox");
@@ -3003,7 +3650,7 @@
           const isStarted = state.activeTrip.status === "started";
           $("driverTripPhaseStatus").textContent = isStarted
             ? `الرحلة جارية (${state.activeTrip.acceptedPrice} دج) — اضغط "تأكيد إنهاء الرحلة" عند الوصول ليُخصم الرصيد بعد تأكيد الزبون`
-            : `الرحلة مقبولة (${state.activeTrip.acceptedPrice} دج) — تفاهم مع الزبون ثم اضغط "بدء الرحلة"${showFee ? ` لخصم ${perTrip} دج` : ""}`;
+            : `الرحلة مقبولة (${state.activeTrip.acceptedPrice} دج) — تفاهم مع الزبون ثم اضغط "بدء الرحلة"`;
           $("btnDriverComplete").style.display = isStarted && !state.activeTrip.driverDone ? "block" : "none";
           if (isStarted && state.activeTrip.driverDone) $("driverTripPhaseStatus").textContent = "✅ أكدت الوصول — بانتظار تأكيد الزبون ليُخصم الرصيد";
           $("btnDriverStartTrip").disabled = isStarted;
@@ -3040,8 +3687,8 @@
         const workersBadge = t.needWorkers ? ` • عمال توضيب: ${t.workersCount}` : "";
         box.innerHTML = `
           <div class="list-card" style="background:#fff;border-color:#fdba74;">
-            <div style="font-weight:900;font-size:13px;">${t.pickup} ← ${t.dropoff}</div>
-            <div style="font-size:11px;color:var(--muted);margin:3px 0;">المركبة: ${t.vehicle} • المسافة: ${t.distanceKm || 0} كم${workersBadge}</div>
+            <div style="font-weight:900;font-size:13px;">${escHtml(t.pickup)} ← ${escHtml(t.dropoff)}</div>
+            <div style="font-size:11px;color:var(--muted);margin:3px 0;">المركبة: ${escHtml(t.vehicle)} • المسافة: ${t.distanceKm || 0} كم${workersBadge}</div>
             <div style="font-weight:900;color:var(--primary-dark);margin-bottom:6px;">سعر الزبون: ${t.fare} دج</div>
             <input type="number" id="driverCounterInput" placeholder="حدد سعرك للرحلة بحرية (دج)" style="margin-bottom:6px;" />
             <div class="offer-actions" style="margin-top:0;">
@@ -3061,7 +3708,7 @@
           }
           state.offers.unshift({
             id: "off_" + Date.now(),
-            providerName: `${drv.name} (${drv.role || "سائق"})`,
+            providerName: `${drv.name || "سائق Demov"} (${drv.role || "سائق"})`,
             providerPhone: drv.phone,
             price: customPrice
           });
@@ -3084,6 +3731,9 @@
         applyBaridi(BARIDIMOB_ACCOUNT);
         $("adminLoginBox").style.display = "none";
         $("adminDashboardBox").style.display = "block";
+        if ($("adminRateHarbin")) $("adminRateHarbin").value = state.ratePerKm.Harbin;
+        if ($("adminRateFourgon")) $("adminRateFourgon").value = state.ratePerKm.Fourgon;
+        if ($("adminRateCamion")) $("adminRateCamion").value = state.ratePerKm.Camion;
         renderAdminPanel();
         showToast("تم فتح لوحة الإدارة");
       }
@@ -3094,12 +3744,45 @@
         if (!drv) return;
         drv.approvedByAdmin = !drv.approvedByAdmin;
         if (drv.approvedByAdmin) drv.wasApproved = true;
-        state.currentDriverPhone = clean;
         upsertDriverRecord(drv);
         persistAndSync("admin_toggle_driver");
         renderDriverScreen();
         renderAdminPanel();
-        showToast(drv.approvedByAdmin ? `تم تشغيل السائق ${drv.name} للعمل` : `تم إيقاف السائق ${drv.name} عن العمل`);
+        showToast(drv.approvedByAdmin ? `تم تشغيل ${drv.name || drv.phone} للعمل` : `تم إيقاف ${drv.name || drv.phone} عن العمل`);
+      };
+
+      window.__adminReviewDocs = function (phone, decision) {
+        const clean = normalizePhone(phone);
+        const drv = state.drivers.find((d) => normalizePhone(d.phone) === clean);
+        if (!drv) return;
+        drv.docsStatus = decision === "approved" ? "approved" : "rejected";
+        if (decision === "rejected") {
+          drv.approvedByAdmin = false;
+        }
+        upsertDriverRecord(drv);
+        persistAndSync("admin_review_docs");
+        renderDriverScreen();
+        renderAdminPanel();
+        showToast(decision === "approved" ? `تم قبول ملفات ${drv.name || drv.phone}` : `تم رفض ملفات ${drv.name || drv.phone}`);
+      };
+
+      window.__adminDeleteStaffByPhone = function (phone) {
+        const clean = normalizePhone(phone);
+        const drv = state.drivers.find((d) => normalizePhone(d.phone) === clean);
+        if (!drv) return;
+        if (!confirm(`هل أنت متأكد من حذف (${drv.name || clean}) نهائياً؟`)) return;
+
+        state.drivers = state.drivers.filter((d) => normalizePhone(d.phone) !== clean);
+        state.deletedPhones = Array.from(new Set([...(state.deletedPhones || []), clean]));
+        if (normalizePhone(state.currentDriverPhone) === clean) {
+          state.driverLoggedIn = false;
+          state.currentDriverPhone = "";
+          state.currentDriverSelf = null;
+        }
+        persistAndSync("admin_delete_staff");
+        renderDriverScreen();
+        renderAdminPanel();
+        showToast(`تم حذف ${drv.name || clean} نهائياً`);
       };
 
       window.__adminAdjustBalance = function (phone, mode) {
@@ -3127,14 +3810,19 @@
         playRingTone();
         renderDriverScreen();
         renderAdminPanel();
-        showToast(`رصيد ${drv.name} أصبح ${drv.balance} دج`);
+        showToast(`رصيد ${drv.name || drv.phone} أصبح ${drv.balance} دج`);
       };
 
       function renderAdminPanel() {
         const ae = document.activeElement;
         if (ae && ae.classList && ae.classList.contains("adm-input")) return;
         const keptInputs = {};
-        document.querySelectorAll("#adminDriversBox .adm-input, #adminWorkersBox .adm-input, #adminTopupsBox .adm-input").forEach((i) => { keptInputs[i.id] = i.value; });
+        document.querySelectorAll("#adminSupportInboxBox .adm-input, #adminDriversBox .adm-input, #adminWorkersBox .adm-input, #adminTopupsBox .adm-input").forEach((i) => { keptInputs[i.id] = i.value; });
+
+        if ($("adminRateHarbin") && document.activeElement !== $("adminRateHarbin")) $("adminRateHarbin").value = state.ratePerKm.Harbin;
+        if ($("adminRateFourgon") && document.activeElement !== $("adminRateFourgon")) $("adminRateFourgon").value = state.ratePerKm.Fourgon;
+        if ($("adminRateCamion") && document.activeElement !== $("adminRateCamion")) $("adminRateCamion").value = state.ratePerKm.Camion;
+
         const trialBtn = $("btnToggleTrialMode");
         const trialDesc = $("trialStatusDesc");
         if (trialBtn && trialDesc) {
@@ -3145,86 +3833,156 @@
             : "ملغاة — يشترط وجود رصيد مشحون للسائق";
         }
 
-        const dBox = $("adminDriversBox");
-        const wBox = $("adminWorkersBox");
-        {
-          {
-            const renderStaffCard = (drv) => {
-              const worker = isWorkerRole(drv);
-              const perTrip = getPerTripDeduction(drv);
-              const key = normalizePhone(drv.phone).replace(/[^0-9a-zA-Z]/g, "");
-              const docHtml = (label, data, name) => data && String(data).startsWith("data:image/")
-                ? `<div style="font-size:11px;font-weight:800;margin-top:6px;">${label}</div><img src="${data}" class="doc-preview-img" alt="${label}" />`
-                : `<div style="font-size:11px;color:var(--muted);margin-top:4px;">${label}: ${escHtml(name) || "غير محمّلة"}</div>`;
-              const walletHtml = worker ? "" : `
-                <div style="font-size:11px;margin:6px 0 4px;">
-                  الرصيد المشحون: <strong>${drv.balance} دج</strong> (خصم عند بداية الرحلة: ${perTrip} دج)
-                </div>
-                <input type="number" min="0" class="adm-input" id="admAmt_${key}" value="1000" placeholder="المبلغ (دج)" style="margin:0 0 6px;background:#fff;text-align:center;font-weight:900;" />
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-blue" style="padding:6px 11px;font-size:11px;" onclick="window.__adminAdjustBalance('${drv.phone}','add')">➕ إضافة</button>
-                  <button type="button" class="btn btn-soft" style="padding:6px 11px;font-size:11px;" onclick="window.__adminAdjustBalance('${drv.phone}','sub')">➖ خصم</button>
-                  <button type="button" class="btn btn-soft" style="padding:6px 11px;font-size:11px;" onclick="window.__adminAdjustBalance('${drv.phone}','set')">✏️ تعيين الرصيد</button>
-                </div>`;
+        const supBox = $("adminSupportInboxBox");
+        if (supBox) {
+          const threads = new Map();
+          state.adminMessages.forEach((m) => {
+            if (!m || !m.partyPhone) return;
+            const pType = m.partyType || "client";
+            const pPhone = normalizePhone(m.partyPhone);
+            const tKey = `${pType}_${pPhone}`;
+            if (!threads.has(tKey)) {
+              threads.set(tKey, { partyType: pType, partyPhone: pPhone, partyLabel: m.partyLabel || pPhone, messages: [] });
+            }
+            threads.get(tKey).messages.push(m);
+          });
 
+          const list = Array.from(threads.values());
+          const roleBadgeText = (pt) => pt === "worker" ? "عامل 🧑‍🔧" : (pt === "driver" ? "سائق 🚛" : "زبون 🧭");
+
+          supBox.innerHTML = `<div style="font-weight:900;font-size:13px;margin:12px 0 6px;">💬 مراسلات الإدارة مع الزبون / السائق / العامل (${list.length})</div>` +
+            (list.length ? list.map((th) => {
+              const safeId = (th.partyType + "_" + th.partyPhone).replace(/[^0-9a-zA-Z_]/g, "");
+              const msgsHtml = th.messages.map((m) => `
+                <div class="${m.fromAdmin ? "bubble-admin" : "bubble-party"}">
+                  <div style="font-size:10px;opacity:0.88;font-weight:800;">${m.fromAdmin ? "الإدارة 🛡️" : escHtml(th.partyLabel)}</div>
+                  <div>${escHtml(m.text)}</div>
+                </div>
+              `).join("");
               return `
-                <div class="list-card">
-                  <div style="font-weight:900;font-size:13px;">${worker ? "🧑‍🔧" : "🚛"} ${escHtml(drv.name)} (${escHtml(drv.phone)})</div>
-                  <div style="font-size:11px;margin:4px 0;">
-                    النوع: <strong>${worker ? "عامل توضيب ورفع" : "سائق مركبة"}</strong>
-                    • الحالة: <strong style="color:${drv.approvedByAdmin ? "var(--green)" : "var(--red)"};">${drv.approvedByAdmin ? "مفعّل للعمل" : (drv.wasApproved ? "موقوف عن العمل" : "بانتظار القبول")}</strong>
+                <div class="list-card" style="background:#ffffff;border-color:#93c5fd;">
+                  <div style="font-weight:900;font-size:12px;color:#1e3a8a;margin-bottom:6px;">
+                    ${roleBadgeText(th.partyType)} — ${escHtml(th.partyLabel)} (<span dir="ltr">${escHtml(th.partyPhone)}</span>)
                   </div>
-                  ${docHtml("🪪 بطاقة التعريف", drv.idCardData, drv.idCardName)}
-                  ${docHtml("🤳 صورة السيلفي", drv.selfieData, drv.selfieName)}
-                  ${walletHtml}
-                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-                    <button type="button" class="btn ${drv.approvedByAdmin ? "btn-red" : "btn-green"}" style="padding:6px 11px;font-size:11px;" onclick="window.__adminToggleDriverByPhone('${drv.phone}')">
-                      ${drv.approvedByAdmin ? "إيقاف عن العمل" : "قبول وتشغيل للعمل"}
-                    </button>
+                  <div class="chat-stream" style="height:125px;">${msgsHtml}</div>
+                  <div style="display:flex;gap:6px;">
+                    <input type="text" class="adm-input" id="admReplyInp_${safeId}" placeholder="اكتب رد الإدارة هنا..." style="margin:0;flex:1;background:#f8fafc;" />
+                    <button type="button" class="btn btn-blue" style="padding:7px 12px;font-size:11px;" onclick="window.__adminReplyParty('${th.partyType}','${th.partyPhone}','${escHtml(th.partyLabel)}')">رد</button>
                   </div>
                 </div>
               `;
-            };
-            const drvList = state.drivers.filter((d) => !isWorkerRole(d));
-            const wrkList = state.drivers.filter((d) => isWorkerRole(d));
-            const head = (t, n) => `<div style="font-weight:900;font-size:13px;margin:12px 0 6px;">${t} (${n})</div>`;
-            if (dBox) {
-              dBox.innerHTML = head("🚛 قائمة السائقين", drvList.length) +
-                (drvList.length ? drvList.map(renderStaffCard).join("") : `<div class="list-card" style="color:var(--muted);">لم يسجل أي سائق بعد</div>`);
-            }
-            if (wBox) {
-              wBox.innerHTML = head("🧑‍🔧 قائمة العمال (بدون شحن)", wrkList.length) +
-                (wrkList.length ? wrkList.map(renderStaffCard).join("") : `<div class="list-card" style="color:var(--muted);">لم يسجل أي عامل بعد</div>`);
-            }
-          }
+            }).join("") : `<div class="list-card" style="color:var(--muted);">لا توجد رسائل واردة للإدارة بعد</div>`);
+        }
+
+        const dBox = $("adminDriversBox");
+        const wBox = $("adminWorkersBox");
+
+        const renderStaffCard = (drv) => {
+          const worker = isWorkerRole(drv);
+          const perTrip = getPerTripDeduction(drv);
+          const key = normalizePhone(drv.phone).replace(/[^0-9a-zA-Z]/g, "");
+
+          const docImgHtml = (label, data, name) => data && String(data).startsWith("data:image/")
+            ? `<div style="font-size:11px;font-weight:800;margin-top:6px;">${label}</div><img src="${data}" class="doc-preview-img" alt="${label}" />`
+            : `<div style="font-size:11px;color:var(--muted);margin-top:4px;">${label}: ${escHtml(name) || "غير محمّلة"}</div>`;
+
+          const docsStatusText = drv.docsStatus === "approved"
+            ? "✅ الملفات مقبولة"
+            : drv.docsStatus === "rejected"
+              ? "❌ الملفات مرفوضة"
+              : "⏳ بانتظار المراجعة";
+
+          const walletHtml = worker ? "" : `
+            <div style="font-size:11px;margin:8px 0 4px;padding-top:6px;border-top:1px dashed #cbd5e1;">
+              💳 الرصيد المشحون: <strong>${drv.balance} دج</strong> (الخصم: ${perTrip} دج)
+            </div>
+            <input type="number" min="0" class="adm-input" id="admAmt_${key}" value="1000" placeholder="المبلغ (دج)" style="margin:0 0 6px;background:#fff;text-align:center;font-weight:900;" />
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+              <button type="button" class="btn btn-blue" style="padding:5px 10px;font-size:11px;" onclick="window.__adminAdjustBalance('${drv.phone}','add')">➕ شحن</button>
+              <button type="button" class="btn btn-soft" style="padding:5px 10px;font-size:11px;" onclick="window.__adminAdjustBalance('${drv.phone}','sub')">➖ خصم</button>
+              <button type="button" class="btn btn-soft" style="padding:5px 10px;font-size:11px;" onclick="window.__adminAdjustBalance('${drv.phone}','set')">✏️ تعيين</button>
+            </div>`;
+
+          return `
+            <div class="list-card" style="background:#ffffff;">
+              <div style="display:grid;grid-template-columns:1fr;gap:3px;font-size:12px;">
+                <div>👤 <strong>الاسم واللقب:</strong> ${escHtml(drv.name || "غير مسجل")}</div>
+                <div>📞 <strong>رقم الهاتف:</strong> <span dir="ltr">${escHtml(drv.phone)}</span></div>
+                <div>📍 <strong>الولاية:</strong> ${escHtml(drv.wilaya || "غير محددة")}</div>
+                <div style="font-size:11px;margin-top:2px;">
+                  الحالة: <strong style="color:${drv.approvedByAdmin ? "var(--green)" : "var(--red)"};">${drv.approvedByAdmin ? "مفعّل للعمل ✅" : (drv.wasApproved ? "موقوف ⛔" : "بانتظار التفعيل ⏳")}</strong>
+                  • <span>${docsStatusText}</span>
+                </div>
+              </div>
+
+              <details class="admin-doc-folder">
+                <summary>
+                  <span>📁 ملف الصور والوثائق (اضغط للعرض)</span>
+                  <span>▼</span>
+                </summary>
+                <div class="admin-doc-folder-body">
+                  ${docImgHtml("🪪 بطاقة التعريف الوطنية", drv.idCardData, drv.idCardName)}
+                  ${docImgHtml("🤳 صورة السيلفي", drv.selfieData, drv.selfieName)}
+                  <div style="display:flex;gap:6px;margin-top:8px;">
+                    <button type="button" class="btn btn-green" style="flex:1;padding:6px;font-size:11px;" onclick="window.__adminReviewDocs('${drv.phone}','approved')">✅ قبول الملفات</button>
+                    <button type="button" class="btn btn-amber" style="flex:1;padding:6px;font-size:11px;" onclick="window.__adminReviewDocs('${drv.phone}','rejected')">❌ رفض الملفات</button>
+                  </div>
+                </div>
+              </details>
+
+              ${walletHtml}
+
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn ${drv.approvedByAdmin ? "btn-amber" : "btn-green"}" style="flex:1;padding:6px 10px;font-size:11px;" onclick="window.__adminToggleDriverByPhone('${drv.phone}')">
+                  ${drv.approvedByAdmin ? "⛔ إيقاف الحساب" : "✅ تفعيل للعمل"}
+                </button>
+                <button type="button" class="btn btn-red" style="padding:6px 11px;font-size:11px;" onclick="window.__adminDeleteStaffByPhone('${drv.phone}')">
+                  🗑️ حذف
+                </button>
+              </div>
+            </div>
+          `;
+        };
+
+        const drvList = state.drivers.filter((d) => !isWorkerRole(d));
+        const wrkList = state.drivers.filter((d) => isWorkerRole(d));
+        const head = (t, n) => `<div style="font-weight:900;font-size:13px;margin:12px 0 6px;">${t} (${n})</div>`;
+
+        if (dBox) {
+          dBox.innerHTML = head("🚛 قائمة السائقين (سرية للإدارة فقط)", drvList.length) +
+            (drvList.length ? drvList.map(renderStaffCard).join("") : `<div class="list-card" style="color:var(--muted);">لم يسجل أي سائق بعد</div>`);
+        }
+        if (wBox) {
+          wBox.innerHTML = head("🧑‍🔧 قائمة العمال (سرية للإدارة فقط)", wrkList.length) +
+            (wrkList.length ? wrkList.map(renderStaffCard).join("") : `<div class="list-card" style="color:var(--muted);">لم يسجل أي عامل بعد</div>`);
         }
 
         const tBox = $("adminTopupsBox");
         if (tBox) {
           const pending = state.topupRequests.filter((r) => r.status === "pending");
-          tBox.innerHTML = pending.map((r) => {
-            const targetDrv = state.drivers.find((d) => normalizePhone(d.phone) === normalizePhone(r.driverPhone)) || getCurrentDriver();
-            const previewBonus = targetDrv.approvedTopupsCount === 0 ? Math.round(r.amount * 0.20) : 0;
-            const totalToAdd = r.amount + previewBonus;
-            const receiptHtml = r.receiptData && r.receiptData.startsWith("data:image/")
-              ? `<img src="${r.receiptData}" class="doc-preview-img" alt="وصل الدفع" />`
-              : `<div style="font-size:11px;color:#334155;margin-top:4px;">🧾 ملف الوصل: ${r.receiptName || "غير مرفق"}</div>`;
-            return `
-              <div class="list-card" style="background:#fefce8;border-color:#fde047;">
-                <div style="font-weight:900;">💳 طلب شحن بريدي موب (${BARIDIMOB_ACCOUNT}): ${r.driverName} (${r.driverPhone})</div>
-                <div>المبلغ المطلوب: <strong>${r.amount} دج</strong>${previewBonus ? ` + مكافأة أول شحن 20% على المبلغ المعتمد` : ""} | المرجع: ${escHtml(r.ref)}</div>
-                <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
-                  <span style="font-size:11px;font-weight:800;white-space:nowrap;">المبلغ المعتمد (دج):</span>
-                  <input type="number" min="1" class="adm-input" id="admTop_${r.id}" value="${r.amount}" style="margin:0;background:#fff;text-align:center;font-weight:900;" />
+          tBox.innerHTML = (pending.length ? `<div style="font-weight:900;font-size:13px;margin:12px 0 6px;">💳 طلبات الشحن المعلقة (${pending.length})</div>` : "") +
+            pending.map((r) => {
+              const targetDrv = state.drivers.find((d) => normalizePhone(d.phone) === normalizePhone(r.driverPhone)) || makeDefaultDriverAccount({ phone: r.driverPhone });
+              const previewBonus = targetDrv.approvedTopupsCount === 0 ? Math.round(r.amount * 0.20) : 0;
+              const receiptHtml = r.receiptData && r.receiptData.startsWith("data:image/")
+                ? `<details class="admin-doc-folder"><summary><span>🧾 عرض وصل الدفع</span><span>▼</span></summary><div class="admin-doc-folder-body"><img src="${r.receiptData}" class="doc-preview-img" alt="وصل الدفع" /></div></details>`
+                : `<div style="font-size:11px;color:#334155;margin-top:4px;">🧾 ملف الوصل: ${escHtml(r.receiptName) || "غير مرفق"}</div>`;
+              return `
+                <div class="list-card" style="background:#fefce8;border-color:#fde047;">
+                  <div style="font-weight:900;">💳 طلب شحن (${BARIDIMOB_ACCOUNT}): ${escHtml(targetDrv.name || r.driverName || r.driverPhone)} (${escHtml(r.driverPhone)})</div>
+                  <div>المبلغ المطلوب: <strong>${r.amount} دج</strong>${previewBonus ? ` + مكافأة أول شحن 20%` : ""} | المرجع: ${escHtml(r.ref)}</div>
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+                    <span style="font-size:11px;font-weight:800;white-space:nowrap;">المبلغ المعتمد (دج):</span>
+                    <input type="number" min="1" class="adm-input" id="admTop_${r.id}" value="${r.amount}" style="margin:0;background:#fff;text-align:center;font-weight:900;" />
+                  </div>
+                  ${receiptHtml}
+                  <div style="display:flex;gap:6px;margin-top:8px;">
+                    <button type="button" class="btn btn-green" style="flex:1;padding:6px 12px;font-size:11px;" onclick="window.__approveTopup('${r.id}')">✅ تأكيد الشحن</button>
+                    <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;" onclick="window.__cancelTopupRequest('${r.id}')">❌ رفض/إلغاء</button>
+                  </div>
                 </div>
-                ${receiptHtml}
-                <div style="display:flex;gap:6px;margin-top:8px;">
-                  <button type="button" class="btn btn-green" style="padding:6px 12px;font-size:11px;" onclick="window.__approveTopup('${r.id}')">تأكيد الشحن</button>
-                  <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;" onclick="window.__cancelTopupRequest('${r.id}')">إلغاء الطلب</button>
-                </div>
-              </div>
-            `;
-          }).join("");
+              `;
+            }).join("");
         }
 
         const trBox = $("adminTripsBox");
@@ -3234,13 +3992,13 @@
           } else {
             const t = state.activeTrip;
             const workersCardHtml = t.workersIdCardData && t.workersIdCardData.startsWith("data:image/")
-              ? `<img src="${t.workersIdCardData}" class="doc-preview-img" alt="بطاقة تعريف العمّال" />`
+              ? `<details class="admin-doc-folder"><summary><span>🪪 بطاقة تعريف العمّال</span><span>▼</span></summary><div class="admin-doc-folder-body"><img src="${t.workersIdCardData}" class="doc-preview-img" alt="بطاقة تعريف العمّال" /></div></details>`
               : "";
             trBox.innerHTML = `
               <div class="list-card">
-                <div style="font-weight:900;">${t.clientName} (${t.clientPhone})</div>
-                <div>${t.pickup} ← ${t.dropoff} (${t.distanceKm || 0} كم)</div>
-                <div>${t.vehicle} | عمال: ${t.needWorkers ? t.workersCount : 0} | السعر: ${t.fare} دج | الحالة: ${t.status} | خصم الرحلة: ${t.feeDeducted ? "تم" : "لم يُخصم بعد"}</div>
+                <div style="font-weight:900;">📦 رحلة نشطة: ${escHtml(t.clientName)} (${escHtml(t.clientPhone)})</div>
+                <div>${escHtml(t.pickup)} ← ${escHtml(t.dropoff)} (${t.distanceKm || 0} كم)</div>
+                <div>${escHtml(t.vehicle)} | عمال: ${t.needWorkers ? t.workersCount : 0} | السعر: ${t.fare} دج | الحالة: ${t.status}</div>
                 ${workersCardHtml}
               </div>
             `;
@@ -3260,7 +4018,7 @@
           return;
         }
         req.amount = edited;
-        const drv = state.drivers.find((d) => normalizePhone(d.phone) === normalizePhone(req.driverPhone)) || getCurrentDriver();
+        const drv = state.drivers.find((d) => normalizePhone(d.phone) === normalizePhone(req.driverPhone)) || makeDefaultDriverAccount({ phone: req.driverPhone });
         const bonus = drv.approvedTopupsCount === 0 ? Math.round(req.amount * 0.20) : 0;
         const credit = req.amount + bonus;
         req.bonus = bonus;
@@ -3274,7 +4032,7 @@
         playRingTone();
         renderDriverScreen();
         renderAdminPanel();
-        showToast(`تمت إضافة ${credit} دج إلى رصيد السائق ${drv.name}`);
+        showToast(`تمت إضافة ${credit} دج إلى رصيد السائق ${drv.name || drv.phone}`);
       };
 
       function bindEvents() {
@@ -3283,6 +4041,15 @@
         $("btnTopAds").addEventListener("click", () => openPage("ads"));
         $("btnBackToRide").addEventListener("click", () => openPage("ride"));
         $("btnRecenterGps").addEventListener("click", recenterGps);
+
+        $("btnCloseAnimatedNotif").addEventListener("click", (e) => {
+          e.stopPropagation();
+          $("animatedNotifBanner").classList.remove("show");
+        });
+        $("animatedNotifBanner").addEventListener("click", () => {
+          $("animatedNotifBanner").classList.remove("show");
+          if (activeNotifTargetPage) openPage(activeNotifTargetPage);
+        });
 
         document.querySelectorAll(".drawer-item[data-page]").forEach((btn) => {
           btn.addEventListener("click", () => openPage(btn.getAttribute("data-page")));
@@ -3369,8 +4136,10 @@
             if (!drv || !normalizePhone(drv.phone)) return;
             if (field === "id") { drv.idCardData = dataUrl; drv.idCardName = file.name; }
             else { drv.selfieData = dataUrl; drv.selfieName = file.name; }
+            drv.docsStatus = "pending";
             upsertDriverRecord(drv);
             renderIdCardPreviews();
+            renderDriverScreen();
             persistAndSync(field === "id" ? "driver_id_uploaded" : "driver_selfie_uploaded");
             showToast(field === "id" ? "تم تحميل بطاقة التعريف الوطنية" : "تم تحميل صورة السيلفي");
           } catch (_) {
@@ -3417,6 +4186,36 @@
         $("btnDriverStartTrip").addEventListener("click", startAcceptedTripAfterAgreement);
         $("btnDriverCancelAccepted").addEventListener("click", cancelActiveTrip);
 
+        $("btnToggleClientAdminChat").addEventListener("click", () => {
+          $("clientAdminChatBox").classList.toggle("open");
+          renderClientAdminMessages();
+        });
+
+        $("clientAdminChatForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const txt = $("clientAdminChatInput").value.trim();
+          if (!txt) return;
+          const cPhone = getClientThreadPhone();
+          const cName = ($("clientNameInput").value || "").trim() || cPhone;
+          $("clientAdminChatInput").value = "";
+          sendPartyToAdminMessage("client", cPhone, `زبون: ${cName}`, txt);
+        });
+
+        $("btnToggleStaffAdminChat").addEventListener("click", () => {
+          $("staffAdminChatBox").classList.toggle("open");
+          renderStaffAdminMessages();
+        });
+
+        $("staffAdminChatForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const txt = $("staffAdminChatInput").value.trim();
+          if (!txt) return;
+          const drv = getCurrentDriver();
+          const worker = isWorkerRole(drv);
+          $("staffAdminChatInput").value = "";
+          sendPartyToAdminMessage(worker ? "worker" : "driver", drv.phone, drv.name || drv.phone, txt);
+        });
+
         $("btnToggleTripChat").addEventListener("click", () => {
           $("tripPrivateChatBox").classList.toggle("open");
           renderTripPrivateMessages();
@@ -3453,6 +4252,21 @@
         $("btnStaffOnline").addEventListener("click", toggleStaffOnline);
         $("btnTopupMinus").addEventListener("click", () => adjustTopupAmount(-200));
         $("btnTopupPlus").addEventListener("click", () => adjustTopupAmount(200));
+
+        $("btnAdminSaveRates").addEventListener("click", () => {
+          const h = Math.round(Number($("adminRateHarbin").value));
+          const f = Math.round(Number($("adminRateFourgon").value));
+          const c = Math.round(Number($("adminRateCamion").value));
+          if (!h || h < 10 || !f || f < 10 || !c || c < 10) {
+            showToast("أدخل تسعيرة كيلومتر صحيحة (10 دج على الأقل)");
+            return;
+          }
+          state.ratePerKm = { Harbin: h, Fourgon: f, Camion: c };
+          updateFareCalculation(true);
+          persistAndSync("admin_update_rates");
+          showToast(`تم حفظ تسعيرة الكيلومتر (Harbin: ${h} | Fourgon: ${f} | Camion: ${c} دج/كم)`);
+        });
+
         $("btnAdminChangeBaridi").addEventListener("click", async () => {
           const n = $("adminBaridiInput").value.replace(/\s+/g, "");
           if (!/^\d{8,24}$/.test(n)) { showToast("أدخل رقماً صحيحاً (أرقام فقط)"); return; }
@@ -3500,10 +4314,13 @@
         $("workersIdUploadWrap").style.display = state.needWorkers ? "block" : "none";
         $("workersCountSelect").value = String(state.workersCount);
         $("fareDisplay").textContent = state.fare;
+        updateFareCalculation(false);
         renderIdCardPreviews();
         renderTripStages();
         renderAds();
         renderDriverScreen();
+        renderClientAdminMessages();
+        renderStaffAdminMessages();
         syncFromCloud();
         setInterval(() => {
           ensureAppIconIntegrity();
