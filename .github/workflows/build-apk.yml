@@ -1,48 +1,24 @@
-name: Build Android APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Apply Profile Icon to Web & Android
-        run: |
-          ICON_SRC="demov_icon_512.png"
-          if [ -f "$ICON_SRC" ]; then
-            mkdir -p www/assets
-            cp "$ICON_SRC" "www/assets/profile_avatar.png"
-            cp "$ICON_SRC" "www/demov_icon_512.png"
-            for dir in android/app/src/main/res/mipmap-*; do
-              if [ -d "$dir" ]; then
-                cp "$ICON_SRC" "$dir/ic_launcher.png"
-                cp "$ICON_SRC" "$dir/ic_launcher_round.png"
-                cp "$ICON_SRC" "$dir/ic_launcher_foreground.png"
-              fi
-            done
-          fi
-
       - name: Install dependencies and sync Capacitor
         run: |
+          if [ ! -f "package.json" ]; then
+            cat << 'EOF' > package.json
+          {
+            "name": "demov",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^6.0.0",
+              "@capacitor/cli": "^6.0.0",
+              "@capacitor/android": "^6.0.0"
+            }
+          }
+          EOF
+          fi
+          mkdir -p www
+          [ -f "index.html" ] && cp index.html www/
+          [ -f "manifest.json" ] && cp manifest.json www/
+          [ -f "sw.js" ] && cp sw.js www/
           npm install
+          npx cap init Demov dz.demov.app --web-dir=www || true
+          npx cap add android || true
           npx cap sync android
-          
