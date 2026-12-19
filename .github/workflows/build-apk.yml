@@ -60,9 +60,9 @@ jobs:
             echo "Warning: demov_icon_512.png not found"
             exit 0
           fi
+          python3 -m pip install --break-system-packages --quiet pillow || python3 -m pip install --quiet pillow || true
           python3 - <<'PY'
-          import os
-          from PIL import Image
+          import os, shutil
 
           src = "demov_icon_512.png"
           res = "android/app/src/main/res"
@@ -79,17 +79,29 @@ jobs:
               "ic_launcher_foreground.png",
           ]
 
-          img = Image.open(src).convert("RGBA")
-          for folder, px in sizes.items():
-              d = os.path.join(res, folder)
-              if not os.path.isdir(d):
-                  continue
-              resized = img.resize((px, px), Image.Resampling.LANCZOS)
-              for t in targets:
-                  p = os.path.join(d, t)
-                  if os.path.exists(p):
-                      resized.save(p, format="PNG")
-          print("Icon synced.")
+          try:
+              from PIL import Image
+              img = Image.open(src).convert("RGBA")
+              for folder, px in sizes.items():
+                  d = os.path.join(res, folder)
+                  if not os.path.isdir(d):
+                      continue
+                  resized = img.resize((px, px), Image.Resampling.LANCZOS)
+                  for t in targets:
+                      p = os.path.join(d, t)
+                      if os.path.exists(p):
+                          resized.save(p, format="PNG")
+              print("Icon resized and synced with PIL.")
+          except Exception as e:
+              print(f"PIL fallback ({e}), copying icon directly.")
+              for folder in sizes:
+                  d = os.path.join(res, folder)
+                  if not os.path.isdir(d):
+                      continue
+                  for t in targets:
+                      p = os.path.join(d, t)
+                      if os.path.exists(p):
+                          shutil.copyfile(src, p)
           PY
 
       - name: Build Release APK & AAB
