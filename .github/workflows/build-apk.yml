@@ -31,53 +31,36 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Verify Android SDK & accept licenses
+      - name: Accept Android SDK licenses
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls -la "$ANDROID_HOME" || true
           if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           fi
 
       - name: Install dependencies
-        run: |
-          if [ -f "package.json" ]; then
-            if [ -f "package-lock.json" ]; then
-              npm ci
-            else
-              npm install
-            fi
-          else
-            echo "No package.json found in repo root, skipping npm install."
-          fi
+        run: npm install
 
-      - name: Sync web assets & Capacitor
+      - name: Prepare web assets & Android project
         run: |
+          mkdir -p www
           if [ -f "index.html" ]; then
-            mkdir -p www android/app/src/main/assets/public
             cp -f index.html www/index.html
-            cp -f index.html android/app/src/main/assets/public/index.html
           fi
           if [ -f "demov_icon_512.png" ]; then
-            mkdir -p www android/app/src/main/assets/public
             cp -f demov_icon_512.png www/demov_icon_512.png
-            cp -f demov_icon_512.png android/app/src/main/assets/public/demov_icon_512.png
           fi
-          if [ -f "package.json" ] && grep -q "@capacitor/cli" package.json; then
-            npx cap sync android || true
+          if [ ! -d "android" ]; then
+            npx cap add android
           fi
+          npx cap sync android
 
       - name: Sync app icon into Android mipmap resources
         run: |
-          ICON_SRC="demov_icon_512.png"
-          if [ ! -f "$ICON_SRC" ]; then
-            echo "Warning: $ICON_SRC not found in repo root"
+          if [ ! -f "demov_icon_512.png" ]; then
+            echo "Warning: demov_icon_512.png not found"
             exit 0
           fi
-
-          RES_DIR="android/app/src/main/res"
-          if [ -d "$RES_DIR" ]; then
-            python3 - <<'PY'
+          python3 - <<'PY'
           import os
           from PIL import Image
 
@@ -106,9 +89,8 @@ jobs:
                   p = os.path.join(d, t)
                   if os.path.exists(p):
                       resized.save(p, format="PNG")
-          print("App icon synced successfully.")
+          print("Icon synced.")
           PY
-          fi
 
       - name: Build Release APK & AAB
         working-directory: android
