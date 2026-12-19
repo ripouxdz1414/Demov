@@ -1,0 +1,8 @@
+{
+  "appId": "dz.demov.app",
+  "appName": "Demov",
+  "webDir": "www",
+  "server": {
+    "cleartext": true
+  }
+}
