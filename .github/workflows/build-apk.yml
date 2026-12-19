@@ -1,18 +1,12 @@
-      - name: Sync app icon into Android mipmap resources
-        run: |
-          ICON_SRC="demov_icon_512.png"
-          if [ ! -f "$ICON_SRC" ]; then
-            echo "Warning: $ICON_SRC not found in repo root"
-            exit 0
-          fi
-          if [ -d "android/app/src/main/res" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              if [ -d "$dir" ]; then
-                for target in ic_launcher.png ic_launcher_round.png ic_launcher_foreground.png; do
-                  if [ -f "$dir/$target" ]; then
-                    cp -f "$ICON_SRC" "$dir/$target"
-                  fi
-                done
-              fi
-            done
-          fi
+name: Build Android APK & Play Store AAB
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
