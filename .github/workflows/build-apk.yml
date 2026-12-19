@@ -110,11 +110,29 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease bundleRelease
 
-      - name: Upload APK artifact
+      - name: Sign Release APK for device install
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+          KEYSTORE="$RUNNER_TEMP/demov-test.keystore"
+          keytool -genkeypair -v -keystore "$KEYSTORE" \
+            -alias demov -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android123 -keypass android123 \
+            -dname "CN=Demov, OU=App, O=Demov, L=Algiers, S=Algiers, C=DZ"
+
+          APK_UNSIGNED=$(ls android/app/build/outputs/apk/release/*-unsigned.apk | head -n 1)
+          APK_ALIGNED="android/app/build/outputs/apk/release/demov-release-aligned.apk"
+          APK_SIGNED="android/app/build/outputs/apk/release/demov-release-signed.apk"
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$APK_UNSIGNED" "$APK_ALIGNED"
+          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" \
+            --ks-pass pass:android123 --key-pass pass:android123 \
+            --out "$APK_SIGNED" "$APK_ALIGNED"
+
+      - name: Upload Signed APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: demov-release-apk
-          path: android/app/build/outputs/apk/release/*.apk
+          path: android/app/build/outputs/apk/release/demov-release-signed.apk
           if-no-files-found: warn
 
       - name: Upload AAB artifact
