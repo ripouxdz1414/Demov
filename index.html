@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Demov" />
   <meta name="description" content="Demov - منصة الترحيل ونقل الأثاث والتفاوض المباشر عبر الولايات." />
   <title>Demov | الترحيل ونقل الأثاث</title>
-  <link id="faviconLink" rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216" />
-  <link id="appleIconLink" rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1030,7 +1030,7 @@
 <body>
   <div id="splashOverlay">
     <div class="splash-mark">
-      <img id="splashAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216_1" alt="Demov" />
+      <img id="splashAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219" alt="Demov" />
     </div>
     <h1 class="splash-title">Demov</h1>
     <p class="splash-sub">الترحيل ونقل الأثاث • بين الولايات</p>
@@ -1053,7 +1053,7 @@
   </div>
 
   <div id="animatedNotifBanner" class="animated-notif-banner" role="alert">
-    <img id="notifAppIcon" class="notif-app-icon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216_1" alt="Demov" />
+    <img id="notifAppIcon" class="notif-app-icon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219" alt="Demov" />
     <div class="notif-content">
       <span id="notifRoleTag" class="notif-role-tag">إشعار</span>
       <div id="notifTitleText" class="notif-title-text"></div>
@@ -1078,7 +1078,7 @@
   <aside class="drawer-panel" id="drawerPanel">
     <div class="drawer-brand">
       <div class="logo-box">
-        <img id="drawerAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261216_1" alt="Demov" />
+        <img id="drawerAppIcon" src="https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219" alt="Demov" />
       </div>
       <div>
         <div style="font-size:16px;font-weight:900;">Demov</div>
@@ -1097,7 +1097,7 @@
         <span>🚛 حساب السائق وشحن النقاط</span>
       </button>
       <button type="button" class="drawer-item" data-page="admin">
-        <span>🛡️ لوحة الإدارة</span>
+        <span>🛡️ لوحة الإدارة</span> <button type="button" class="btn btn-red" style="padding:4px 10px;font-size:11px;" id="btnAdminLock" onclick="lockAdminSession()">قفل الجلسة</button>
       </button>
     </div>
 
@@ -1497,16 +1497,17 @@
   <script>
     (function () {
       const BASE_APP_ICON_URL = "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png";
-      const APP_ICON_URL = BASE_APP_ICON_URL + "?v=20261216_1";
+      const APP_ICON_URL = BASE_APP_ICON_URL + "?v=20261219";
       const WORKER_URL = "https://demovdz.rabahhe337.workers.dev";
       let BARIDIMOB_ACCOUNT = "002075403088";
-      const STORAGE_KEY = "demov_app_state_v14";
+      const STORAGE_KEY = "demov_app_state_v15";
 
       const WELCOME_BONUS = 150;
       const WORKER_UNIT_PRICE = 1500;
       const WORKER_ROLE = "عامل توضيب ورفع";
       const PRIV_D = ["name", "wilaya", "idCardData", "idCardName", "selfieData", "selfieName", "passwordHash"];
       const TRIP_FEE = 100;
+      let failedAdminAttempts = 0, adminLockedUntil = 0;
 
       const WILAYAS_COORDS = {
         "الجزائر": [36.7538, 3.0588],
@@ -1767,6 +1768,20 @@
         return false;
       }
 
+      function mergeTripMessages(localList, remoteList) {
+        const map = new Map();
+        (localList || []).forEach((m) => {
+          if (!m) return;
+          const key = m.id || ((m.time || 0) + "_" + (m.sender || "") + "_" + (m.text || ""));
+          map.set(key, m);
+        });
+        (remoteList || []).forEach((m) => {
+          if (!m) return;
+          const key = m.id || ((m.time || 0) + "_" + (m.sender || "") + "_" + (m.text || ""));
+          map.set(key, m);
+        });
+        return Array.from(map.values()).sort((a, b) => (a.time || 0) - (b.time || 0)).slice(-250);
+      }
       function mergeRemoteRecords(remote) {
         if (!remote) return false;
         const before = JSON.stringify([state.drivers, state.topupRequests, state.adminMessages]);
@@ -2233,10 +2248,18 @@
 
       function loadLocal() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          let raw = localStorage.getItem(STORAGE_KEY);
+          let migratedFromV14 = false;
+          if (!raw) {
+            raw = localStorage.getItem("demov_app_state_v14");
+            migratedFromV14 = Boolean(raw);
+          }
           if (!raw) return;
           const d = JSON.parse(raw);
           applySnapshot(d, true);
+          if (migratedFromV14) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getLocalSafeSnapshot())); } catch (_) {}
+          }
         } catch (_) {}
       }
 
@@ -2550,14 +2573,6 @@
         let saved = false;
         for (let attempt = 1; attempt <= 3 && !saved; attempt++) {
           try {
-            try {
-              const g = await fetch(WORKER_URL, { method: "GET", cache: "no-store" });
-              if (g.ok) {
-                const gd = await g.json();
-                const rs = gd.state || (gd.data && gd.data.state) || null;
-                if (rs) mergeRemoteRecords(rs);
-              }
-            } catch (_) {}
             const res = await fetch(WORKER_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -2994,7 +3009,7 @@
           partyLabel: partyLabel || cleanPhone,
           fromAdmin: false,
           text: cleanText,
-          time: Date.now()
+          id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), time: Date.now()
         });
         state.adminMessages = state.adminMessages.slice(-300);
         persistAndSync("admin_chat_message");
@@ -3018,7 +3033,7 @@
           partyLabel: partyLabel || partyPhone,
           fromAdmin: true,
           text: txt,
-          time: Date.now()
+          id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), time: Date.now()
         });
         state.adminMessages = state.adminMessages.slice(-300);
         inp.value = "";
@@ -4425,7 +4440,7 @@
           const txt = inp.value.trim();
           if (!txt) return;
           const sender = state.driverLoggedIn ? "driver" : "client";
-          state.tripMessages.push({ sender, text: txt, time: Date.now() });
+          state.tripMessages.push({ sender, text: txt, id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), time: Date.now() });
           inp.value = "";
           persistAndSync("trip_chat_message");
           playRingTone();
@@ -4630,7 +4645,7 @@
         renderStaffAdminMessages();
         initMap();
         syncFromCloud();
-        setInterval(syncFromCloud, 4500);
+        setInterval(syncFromCloud, 900);
 
         setTimeout(() => {
           $("splashOverlay").classList.add("hide");
@@ -4640,3 +4655,14 @@
   </script>
 </body>
 </html>
+
+<script>
+function lockAdminSession() {
+  try {
+    const panel = document.getElementById("adminPanel") || document.getElementById("adminDashboard");
+    if (panel) panel.classList.add("hidden");
+    const loginBox = document.getElementById("adminLoginBox");
+    if (loginBox) loginBox.classList.remove("hidden");
+  } catch (_) {}
+}
+</script>

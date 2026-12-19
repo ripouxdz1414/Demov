@@ -1,17 +1,33 @@
 {
-  "name": "Demov - الترحيل ونقل الأثاث",
+  "name": "Demov | الترحيل ونقل الأثاث",
   "short_name": "Demov",
   "description": "منصة الترحيل ونقل الأثاث والتفاوض المباشر عبر الولايات.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "/index.html",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
+  "dir": "rtl",
+  "lang": "ar",
   "theme_color": "#ea580c",
+  "background_color": "#0f172a",
   "icons": [
-    { "src": "demov_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "demov_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/rabahhe337-glitch/Demov/main/demov_icon_512.png?v=20261219",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
