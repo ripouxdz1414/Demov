@@ -20,7 +20,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -32,7 +31,12 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f "package-lock.json" ]; then
+            npm ci
+          else
+            npm install
+          fi
 
       - name: Sync web assets & Capacitor
         run: |
@@ -57,7 +61,7 @@ jobs:
           RES_DIR="android/app/src/main/res"
           if [ -d "$RES_DIR" ]; then
             python3 - <<'PY'
-          import os, shutil
+          import os
           from PIL import Image
 
           src = "demov_icon_512.png"
@@ -89,7 +93,7 @@ jobs:
           PY
           fi
 
-      - name: Build Debug/Release APK & AAB
+      - name: Build Release APK & AAB
         working-directory: android
         run: |
           chmod +x gradlew
