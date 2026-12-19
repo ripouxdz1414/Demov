@@ -28,8 +28,14 @@ jobs:
           distribution: "temurin"
           java-version: "21"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify Android SDK & licenses
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "Using Android SDK at: $SDK_DIR"
+          ls -la "$SDK_DIR"
+          if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          fi
 
       - name: Prepare web assets in www
         run: |
@@ -69,10 +75,13 @@ jobs:
           if [ ! -d "android" ]; then
             npx cap add android
           fi
-          if [ -f "icon.png" ]; then
-            mkdir -p assets
-            cp icon.png assets/icon.png
+          if [ -f "Demov_icon_512_final.png" ]; then
+            mkdir -p assets store-assets
+            cp Demov_icon_512_final.png assets/icon.png
+            cp Demov_icon_512_final.png store-assets/play-icon-512.png
             npx capacitor-assets generate --android
+          else
+            echo "Warning: Demov_icon_512_final.png not found in repository root."
           fi
           npx cap copy android
           npx cap sync android
@@ -84,20 +93,21 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Configure Play Store signing (if secrets exist)
-        if: env.KEYSTORE_BASE64 != ''
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
-          cat << 'EOF' > android/keystore.properties
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+            cat << EOF > android/keystore.properties
           storeFile=release-key.jks
           storePassword=${KEYSTORE_PASSWORD}
           keyAlias=${KEY_ALIAS}
           keyPassword=${KEY_PASSWORD}
           EOF
+          fi
 
       - name: Build Release AAB for Google Play
         working-directory: android
@@ -117,3 +127,10 @@ jobs:
           name: demov-play-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: warn
+
+      - name: Upload Play Store icon artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-store-icon
+          path: store-assets/play-icon-512.png
+          if-no-files-found: ignore
