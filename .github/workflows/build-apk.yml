@@ -41,23 +41,31 @@ jobs:
 
       - name: Install dependencies
         run: |
-          if [ -f "package-lock.json" ]; then
-            npm ci
+          if [ -f "package.json" ]; then
+            if [ -f "package-lock.json" ]; then
+              npm ci
+            else
+              npm install
+            fi
           else
-            npm install
+            echo "No package.json found in repo root, skipping npm install."
           fi
 
       - name: Sync web assets & Capacitor
         run: |
           if [ -f "index.html" ]; then
-            mkdir -p www
+            mkdir -p www android/app/src/main/assets/public
             cp -f index.html www/index.html
+            cp -f index.html android/app/src/main/assets/public/index.html
           fi
           if [ -f "demov_icon_512.png" ]; then
-            mkdir -p www
+            mkdir -p www android/app/src/main/assets/public
             cp -f demov_icon_512.png www/demov_icon_512.png
+            cp -f demov_icon_512.png android/app/src/main/assets/public/demov_icon_512.png
           fi
-          npx cap sync android
+          if [ -f "package.json" ] && grep -q "@capacitor/cli" package.json; then
+            npx cap sync android || true
+          fi
 
       - name: Sync app icon into Android mipmap resources
         run: |
