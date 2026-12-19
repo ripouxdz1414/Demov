@@ -31,8 +31,6 @@ jobs:
       - name: Verify Android SDK & licenses
         run: |
           SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          echo "Using Android SDK at: $SDK_DIR"
-          ls -la "$SDK_DIR"
           if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
             yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           fi
@@ -43,9 +41,8 @@ jobs:
           if [ -f "index.html" ]; then cp index.html www/; fi
           if [ -f "manifest.json" ]; then cp manifest.json www/; fi
           if [ -f "sw.js" ]; then cp sw.js www/; fi
-          ls -la www
 
-      - name: Install Capacitor dependencies & assets tool
+      - name: Install Capacitor dependencies
         run: |
           if [ ! -f "package.json" ]; then
             cat << 'EOF' > package.json
@@ -57,9 +54,6 @@ jobs:
               "@capacitor/core": "^6.0.0",
               "@capacitor/cli": "^6.0.0",
               "@capacitor/android": "^6.0.0"
-            },
-            "devDependencies": {
-              "@capacitor/assets": "^3.0.0"
             }
           }
           EOF
@@ -67,7 +61,7 @@ jobs:
           npm install
           npm install -D @capacitor/assets
 
-      - name: Initialize and sync Capacitor Android
+      - name: Initialize Capacitor & Replace App Icon
         run: |
           if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
             npx cap init "Demov" "dz.demov.app" --web-dir=www
@@ -76,12 +70,15 @@ jobs:
             npx cap add android
           fi
           if [ -f "Demov_icon_512_final.png" ]; then
-            mkdir -p assets store-assets
-            cp Demov_icon_512_final.png assets/icon.png
-            cp Demov_icon_512_final.png store-assets/play-icon-512.png
-            npx capacitor-assets generate --android
-          else
-            echo "Warning: Demov_icon_512_final.png not found in repository root."
+            mkdir -p assets android/app/src/main/res/drawable
+            cp -f Demov_icon_512_final.png assets/icon.png
+            cp -f Demov_icon_512_final.png assets/icon-only.png
+            cp -f Demov_icon_512_final.png assets/icon-foreground.png
+            cp -f Demov_icon_512_final.png android/app/src/main/res/drawable/ic_launcher_foreground.png
+            npx capacitor-assets generate --android --iconBackgroundColor '#ea580c' || true
+            for d in android/app/src/main/res/mipmap-*; do
+              [ -d "$d" ] && cp -f Demov_icon_512_final.png "$d/ic_launcher.png" && cp -f Demov_icon_512_final.png "$d/ic_launcher_round.png"
+            done
           fi
           npx cap copy android
           npx cap sync android
@@ -92,45 +89,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Configure Play Store signing (if secrets exist)
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
-            cat << EOF > android/keystore.properties
-          storeFile=release-key.jks
-          storePassword=${KEYSTORE_PASSWORD}
-          keyAlias=${KEY_ALIAS}
-          keyPassword=${KEY_PASSWORD}
-          EOF
-          fi
-
-      - name: Build Release AAB for Google Play
-        working-directory: android
-        run: |
-          ./gradlew bundleRelease
-
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: demov-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-
-      - name: Upload Release AAB artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: demov-play-release-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: warn
-
-      - name: Upload Play Store icon artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: play-store-icon
-          path: store-assets/play-icon-512.png
-          if-no-files-found: ignore
