@@ -1,143 +1,54 @@
-name: Build Android APK & Play Store AAB
+name: Sign Demov AAB
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
-  workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
-  build:
+  sign-aab:
     runs-on: ubuntu-latest
-
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Setup Java 21
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          distribution: temurin
+          java-version: '17'
 
-      - name: Accept Android SDK licenses
+      - name: Generate temporary keystore if none exists
         run: |
-          if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          fi
+          keytool -genkeypair -v \
+            -keystore demov-upload.keystore \
+            -storepass demov123456 \
+            -alias demov \
+            -keypass demov123456 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Demov, OU=Mobile, O=DemovDZ, L=Tiaret, S=Tiaret, C=DZ"
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Prepare web assets & Android project
+      - name: Sign AAB
         run: |
-          mkdir -p www
-          if [ -f "index.html" ]; then
-            cp -f index.html www/index.html
-          fi
-          if [ -f "demov_icon_512.png" ]; then
-            cp -f demov_icon_512.png www/demov_icon_512.png
-          fi
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
-          npx cap sync android
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore demov-upload.keystore \
+            -storepass demov123456 \
+            -keypass demov123456 \
+            app-release.aab \
+            demov
 
-      - name: Sync app icon into Android mipmap resources
+      - name: Verify signature
         run: |
-          if [ ! -f "demov_icon_512.png" ]; then
-            echo "Warning: demov_icon_512.png not found"
-            exit 0
-          fi
-          python3 -m pip install --break-system-packages --quiet pillow || python3 -m pip install --quiet pillow || true
-          python3 - <<'PY'
-          import os, shutil
+          jarsigner -verify -verbose -certs app-release.aab
 
-          src = "demov_icon_512.png"
-          res = "android/app/src/main/res"
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-          targets = [
-              "ic_launcher.png",
-              "ic_launcher_round.png",
-              "ic_launcher_foreground.png",
-          ]
-
-          try:
-              from PIL import Image
-              img = Image.open(src).convert("RGBA")
-              for folder, px in sizes.items():
-                  d = os.path.join(res, folder)
-                  if not os.path.isdir(d):
-                      continue
-                  resized = img.resize((px, px), Image.Resampling.LANCZOS)
-                  for t in targets:
-                      p = os.path.join(d, t)
-                      if os.path.exists(p):
-                          resized.save(p, format="PNG")
-              print("Icon resized and synced with PIL.")
-          except Exception as e:
-              print(f"PIL fallback ({e}), copying icon directly.")
-              for folder in sizes:
-                  d = os.path.join(res, folder)
-                  if not os.path.isdir(d):
-                      continue
-                  for t in targets:
-                      p = os.path.join(d, t)
-                      if os.path.exists(p):
-                          shutil.copyfile(src, p)
-          PY
-
-      - name: Build Release APK & AAB
-        working-directory: android
+      - name: Export Keystore Base64
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease
+          base64 -w 0 demov-upload.keystore > keystore_base64.txt
 
-      - name: Sign Release APK for device install
-        run: |
-          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
-          KEYSTORE="$RUNNER_TEMP/demov-test.keystore"
-          keytool -genkeypair -v -keystore "$KEYSTORE" \
-            -alias demov -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass android123 -keypass android123 \
-            -dname "CN=Demov, OU=App, O=Demov, L=Algiers, S=Algiers, C=DZ"
-
-          APK_UNSIGNED=$(ls android/app/build/outputs/apk/release/*-unsigned.apk | head -n 1)
-          APK_ALIGNED="android/app/build/outputs/apk/release/demov-release-aligned.apk"
-          APK_SIGNED="android/app/build/outputs/apk/release/demov-release-signed.apk"
-
-          "$BUILD_TOOLS/zipalign" -p -f 4 "$APK_UNSIGNED" "$APK_ALIGNED"
-          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" \
-            --ks-pass pass:android123 --key-pass pass:android123 \
-            --out "$APK_SIGNED" "$APK_ALIGNED"
-
-      - name: Upload Signed APK artifact
+      - name: Upload signed AAB and keystore backup
         uses: actions/upload-artifact@v4
         with:
-          name: demov-release-apk
-          path: android/app/build/outputs/apk/release/demov-release-signed.apk
-          if-no-files-found: warn
-
-      - name: Upload AAB artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: demov-release-aab
-          path: android/app/build/outputs/bundle/release/*.aab
-          if-no-files-found: warn
+          name: demov-signed-release
+          path: |
+            app-release.aab
+            keystore_base64.txt
