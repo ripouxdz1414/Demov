@@ -1,0 +1,48 @@
+name: Sign Demov AAB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sign-aab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Generate temporary keystore if none exists
+        run: |
+          keytool -genkeypair -v \
+            -keystore demov-upload.keystore \
+            -storepass demov123456 \
+            -alias demov \
+            -keypass demov123456 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Demov, OU=Mobile, O=DemovDZ, L=Tiaret, S=Tiaret, C=DZ"
+
+      - name: Sign AAB
+        run: |
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore demov-upload.keystore \
+            -storepass demov123456 \
+            -keypass demov123456 \
+            release-unsigned/app-release.aab \
+            demov
+
+      - name: Export Keystore Base64 in logs/artifact check
+        run: |
+          base64 -w 0 demov-upload.keystore > keystore_base64.txt
+
+      - name: Upload signed AAB and keystore backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: demov-signed-release
+          path: |
+            release-unsigned/app-release.aab
+            keystore_base64.txt
